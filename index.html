@@ -1,0 +1,904 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>HTML-конструктор</title>
+<style>
+/* ------------------------------------------------------------------
+   Layout: a two-lesson "storybook" — tab switcher up top swaps between
+   two full vertical scrolls (Lesson 1 / Lesson 2), each a sequence of
+   candy-bright color bands, like chapters in a picture book.
+------------------------------------------------------------------- */
+:root{
+  --bg:#eef6ff; --bg-card:#ffffff; --ink:#1c2541; --ink-soft:#5a6484;
+  --sky:#3aa6ff; --sun:#ffb703; --mint:#1fb6a8; --coral:#ff5d73; --grape:#8b5cf6;
+  --line:#d7e4f7; --good:#1fb674; --bad:#ff5d73;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10152b; --bg-card:#1a2142; --ink:#eef2ff; --ink-soft:#aab3d6;
+    --sky:#5fb8ff; --sun:#ffc23d; --mint:#3fd6c6; --coral:#ff7b8e; --grape:#a98bff;
+    --line:#2b3463; --good:#3fd98f; --bad:#ff7b8e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10152b; --bg-card:#1a2142; --ink:#eef2ff; --ink-soft:#aab3d6;
+  --sky:#5fb8ff; --sun:#ffc23d; --mint:#3fd6c6; --coral:#ff7b8e; --grape:#a98bff;
+  --line:#2b3463; --good:#3fd98f; --bad:#ff7b8e;
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:'Nunito',system-ui,sans-serif; line-height:1.55}
+h1,h2,h3,h4{font-family:'Baloo 2',system-ui,sans-serif; text-wrap:balance; margin:0}
+code,.mono{font-family:'Fira Code',ui-monospace,monospace}
+.wrap{padding-left:max(18px, env(safe-area-inset-left,0px)); padding-right:max(18px, env(safe-area-inset-right,0px))}
+.sec{padding-block:3rem}
+.inner{max-width:780px; margin:0 auto}
+.eyebrow{display:inline-block; font-weight:800; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; padding:.3em .8em; border-radius:999px; margin-bottom:.8rem}
+p.lead{font-size:1.08rem; color:var(--ink-soft); max-width:64ch}
+.hero{background:linear-gradient(160deg,var(--sky),#6fc2ff); margin-top:calc(-1 * env(safe-area-inset-top,0px)); padding-top:calc(env(safe-area-inset-top,0px) + 3.2rem); padding-bottom:2.6rem; color:#fff}
+.hero h1{font-size:clamp(2rem,6vw,3rem); color:#fff}
+.hero .lead{color:#eaf6ff}
+.brick-row{display:flex; gap:.5rem; margin-top:1.4rem; flex-wrap:wrap}
+.brick{background:#fff; color:var(--sky); font-family:'Fira Code',monospace; font-weight:700; padding:.5em .9em; border-radius:10px; box-shadow:0 4px 0 rgba(0,0,0,.15); font-size:.92rem}
+
+/* tab bar */
+.tabbar{display:flex; gap:.6rem; padding:1.1rem 0; flex-wrap:wrap}
+.tab{flex:1; min-width:220px; border:2px solid var(--line); background:var(--bg-card); color:var(--ink); border-radius:16px; padding:.9em 1em; font-family:'Baloo 2'; font-weight:700; font-size:1rem; cursor:pointer; text-align:left}
+.tab small{display:block; font-family:'Nunito'; font-weight:700; color:var(--ink-soft); font-size:.78rem; margin-top:.15rem}
+.tab.active{border-color:var(--grape); background:color-mix(in srgb, var(--grape) 12%, var(--bg-card))}
+
+.card{background:var(--bg-card); border:1px solid var(--line); border-radius:20px; padding:1.6rem; box-shadow:0 2px 0 var(--line)}
+.two-col{display:grid; grid-template-columns:1fr 1fr; gap:1.4rem}
+.three-col{display:grid; grid-template-columns:repeat(3,1fr); gap:1rem}
+@media (max-width:680px){.two-col,.three-col{grid-template-columns:1fr}}
+.story-box{display:flex; gap:1rem; align-items:flex-start; margin-top:1.2rem}
+.story-box .emoji{font-size:2.2rem; flex:none}
+.story-box p{margin:0; color:var(--ink-soft)}
+
+/* agenda */
+.agenda{list-style:none; margin:1rem 0 0; padding:0; display:flex; flex-direction:column; gap:.5rem}
+.agenda li{display:flex; align-items:center; gap:.7rem; background:var(--bg-card); border:1px solid var(--line); border-radius:12px; padding:.6em .9em; font-weight:700}
+.agenda .time{font-family:'Fira Code',monospace; font-weight:700; color:#fff; background:var(--grape); padding:.2em .6em; border-radius:999px; font-size:.78rem; flex:none}
+
+/* teacher notes */
+details.teacher{margin-top:1.1rem; border:2px dashed var(--line); border-radius:14px; padding:.2rem 1rem; background:color-mix(in srgb, var(--sun) 6%, var(--bg-card))}
+details.teacher summary{cursor:pointer; font-weight:800; padding:.7em 0; list-style:none}
+details.teacher summary::-webkit-details-marker{display:none}
+details.teacher summary::before{content:"👩‍🏫 "}
+details.teacher[open] summary{padding-bottom:.3em}
+details.teacher p,details.teacher li{color:var(--ink-soft); font-size:.92rem}
+details.teacher ul{margin:.4em 0 1em; padding-left:1.2em}
+
+/* tag gallery flip cards */
+.gallery{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:1rem; margin-top:1.6rem}
+.flip{perspective:1200px; height:175px; cursor:pointer}
+.flip-inner{position:relative; width:100%; height:100%; transition:transform .5s; transform-style:preserve-3d}
+.flip.on .flip-inner{transform:rotateY(180deg)}
+.flip-face{position:absolute; inset:0; backface-visibility:hidden; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:.8rem; border:1px solid var(--line)}
+.flip-front{background:var(--bg-card)}
+.flip-front .tagname{font-family:'Fira Code',monospace; font-weight:700; font-size:1rem; margin-top:.4rem}
+.flip-back{background:var(--mint); color:#06241f; transform:rotateY(180deg); font-size:.84rem}
+.flip-back b{display:block; font-family:'Baloo 2'; font-size:.92rem; margin-bottom:.3rem}
+.hint{font-size:.75rem; color:var(--ink-soft); margin-top:1rem; text-align:center}
+
+/* live demo */
+.demo-stage{background:var(--bg-card); border:1px solid var(--line); border-radius:16px; padding:1.6rem; margin-top:1rem; min-height:90px; display:flex; align-items:center; justify-content:center}
+.demo-stage p{font-size:1.25rem; margin:0; text-align:center; transition:all .15s}
+.demo-btns{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem; justify-content:center}
+.pill-btn{font-family:'Fira Code',monospace; font-weight:700; border:none; cursor:pointer; padding:.6em 1.1em; border-radius:999px; color:#fff; font-size:.88rem; box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.pill-btn:active{transform:translateY(2px); box-shadow:none}
+.pill-btn.active{outline:3px solid var(--ink); outline-offset:2px}
+.swatch{width:34px; height:34px; border-radius:50%; border:none; cursor:pointer; box-shadow:0 2px 0 rgba(0,0,0,.2)}
+.swatch.active{outline:3px solid var(--ink); outline-offset:2px}
+
+/* matching game */
+.match-wrap{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1.4rem}
+@media (max-width:560px){.match-wrap{grid-template-columns:1fr}}
+.chip{display:block; width:100%; text-align:left; padding:.8em 1em; margin-bottom:.6em; border-radius:12px; border:2px solid var(--line); background:var(--bg-card); color:var(--ink); font-size:.9rem; cursor:pointer; font-family:inherit}
+.chip.tagchip{font-family:'Fira Code',monospace; font-weight:700}
+.chip.sel{border-color:var(--grape); background:color-mix(in srgb, var(--grape) 14%, var(--bg-card))}
+.chip.correct{border-color:var(--good); background:color-mix(in srgb, var(--good) 18%, var(--bg-card)); cursor:default}
+.chip.wrong{border-color:var(--bad); animation:shake .3s}
+.chip:disabled{opacity:.55}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.score-line{font-weight:800; margin-top:1rem}
+
+/* sequence (build-order) game */
+.seq-bank{display:flex; gap:.6rem; flex-wrap:wrap; margin-top:1rem}
+.seq-btn{font-family:'Fira Code',monospace; font-weight:700; border:2px solid var(--line); background:var(--bg-card); color:var(--ink); border-radius:10px; padding:.55em 1em; cursor:pointer; font-size:.9rem}
+.seq-btn:disabled{opacity:.35; cursor:default}
+.seq-result{margin-top:1.1rem; background:#10152b; color:#d9f7f2; border-radius:14px; padding:1.1rem 1.2rem; font-family:'Fira Code',monospace; font-size:.88rem; min-height:48px; white-space:pre-wrap; line-height:1.7}
+:root[data-theme="light"] .seq-result, .seq-result{color:#d9f7f2}
+.seq-msg{margin-top:.6rem; font-weight:800}
+
+/* ladder (heading size demo) */
+.ladder{display:flex; flex-direction:column; gap:.5rem; margin-top:1rem; align-items:flex-start}
+.ladder-item{background:var(--bg-card); border:1px solid var(--line); border-radius:10px; padding:.3em .8em; font-family:'Baloo 2'; font-weight:700}
+
+/* list type demo */
+.list-demo-grid{display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; margin-top:1rem}
+@media (max-width:620px){.list-demo-grid{grid-template-columns:1fr}}
+.list-demo-grid ol,.list-demo-grid ul{margin:0; padding-left:1.6em}
+.list-demo-grid li{margin-bottom:.3em}
+
+/* checklist */
+.checklist{list-style:none; margin:1rem 0 0; padding:0; display:flex; flex-direction:column; gap:.5rem}
+.checklist li{display:flex; align-items:center; gap:.7rem; background:var(--bg-card); border:1px solid var(--line); border-radius:12px; padding:.6em .9em}
+.checklist input{width:20px; height:20px; accent-color:var(--good); flex:none}
+.checklist label{flex:1}
+
+/* quiz */
+.quiz-card{background:var(--bg-card); border:1px solid var(--line); border-radius:20px; padding:1.8rem; margin-top:1.4rem}
+.progress{display:flex; gap:.4rem; margin-bottom:1.2rem; flex-wrap:wrap}
+.dot{width:10px; height:10px; border-radius:50%; background:var(--line)}
+.dot.done{background:var(--grape)}
+.qtext{font-size:1.1rem; font-weight:800; margin-bottom:1rem}
+.opt{display:block; width:100%; text-align:left; padding:.8em 1em; margin-bottom:.6em; border-radius:12px; border:2px solid var(--line); background:var(--bg); color:var(--ink); font-size:.94rem; cursor:pointer; font-family:inherit}
+.opt.correct{border-color:var(--good); background:color-mix(in srgb, var(--good) 20%, var(--bg))}
+.opt.wrong{border-color:var(--bad); background:color-mix(in srgb, var(--bad) 20%, var(--bg))}
+.opt:disabled{cursor:default}
+.next-btn{margin-top:.6rem; border:none; background:var(--grape); color:#fff; font-weight:800; padding:.7em 1.6em; border-radius:999px; cursor:pointer; font-size:.94rem; box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.next-btn:disabled{opacity:.4; cursor:not-allowed}
+.result{text-align:center}
+.result .big{font-size:3rem}
+
+.footer-band{background:linear-gradient(160deg,var(--grape),#b89bff); color:#fff; text-align:center}
+.footer-band h2{color:#fff}
+.badge{display:inline-flex; align-items:center; gap:.5rem; background:#fff; color:var(--grape); font-weight:800; padding:.6em 1.3em; border-radius:999px; margin-top:1rem; font-size:1.05rem}
+section > .inner > h2{font-size:clamp(1.4rem,4vw,1.9rem); margin-bottom:.6rem}
+h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
+.sky-eye{background:#fff; color:var(--sky)}
+.sun-eye{background:#fff3d6; color:#9a6400}
+.mint-eye{background:#d9f7f2; color:#0d6b60}
+.coral-eye{background:#ffe2e6; color:#b4283c}
+.grape-eye{background:#ece3ff; color:#5a35c4}
+[hidden]{display:none!important}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;700;800&family=Fira+Code:wght@500&display=swap" rel="stylesheet">
+
+<!-- ============================= HERO ============================= -->
+<section class="hero">
+  <div class="wrap"><div class="inner">
+    <h1>🧱 Будуємо сайт, як з LEGO!</h1>
+    <p class="lead">Два заняття для юних веброзробників 9–10 років (по 80 хвилин кожне). Дізнаємось, що таке Інтернет і HTML, навчимось читати «цеглинки»-теги та зберемо з них справжню сторінку.</p>
+    <div class="brick-row">
+      <span class="brick">&lt;html&gt;</span><span class="brick">&lt;head&gt;</span>
+      <span class="brick">&lt;body&gt;</span><span class="brick">&lt;h1&gt;</span>
+      <span class="brick">&lt;ul&gt;</span><span class="brick">&lt;p&gt;</span>
+    </div>
+    <div class="tabbar">
+      <button class="tab" id="tabBtn1">📘 Заняття 1<small>Інтернет, HTML, перша сторінка · 80 хв</small></button>
+      <button class="tab" id="tabBtn2">📗 Заняття 2<small>Заголовки, списки, акценти · 80 хв</small></button>
+    </div>
+  </div></div>
+</section>
+
+<!-- =================================================================
+     LESSON 1
+================================================================== -->
+<div id="lesson1">
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">План заняття 1 · 80 хв</span>
+    <h2>Що нас сьогодні чекає</h2>
+    <ul class="agenda">
+      <li><span class="time">10 хв</span> Знайомство: хто такий веброзробник</li>
+      <li><span class="time">15 хв</span> Як працює Інтернет і сайти</li>
+      <li><span class="time">15 хв</span> Що таке HTML і CSS, онлайн-редактор коду</li>
+      <li><span class="time">20 хв</span> Будуємо структуру першої сторінки (гра)</li>
+      <li><span class="time">10 хв</span> Форматуємо текст: жирний, курсив, колір</li>
+      <li><span class="time">10 хв</span> Квіз + підсумки + домашнє завдання</li>
+    </ul>
+    <details class="teacher">
+      <summary>Нотатки для вчителя: як почати</summary>
+      <p>Почніть із короткої розмови: «Якими сайтами ви користуєтесь найчастіше?», «Як гадаєте, хто їх створює?». Дайте висловитись кожному, хваліть за будь-яку відповідь — це перше заняття, і головне завдання зараз — зацікавити, а не оцінити.</p>
+      <p>Наприкінці можна швидко показати 2–3 реальні сайти на екрані (наприклад, улюблену гру чи застосунок) і запитати: «Як думаєте, з чого він зроблений?»</p>
+    </details>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Блок 1</span>
+    <h2>Хто такий веброзробник?</h2>
+    <p class="lead">Веброзробник — це людина, яка створює сайти. Часто над одним сайтом працює ціла команда, і в ній є дві головні ролі.</p>
+    <div class="two-col">
+      <div class="card">
+        <div style="font-size:2rem">🎨</div>
+        <h3>FrontEnd</h3>
+        <p style="color:var(--ink-soft)">Робить усе, що ми <b>бачимо і натискаємо</b>: кнопки, кольори, картинки, текст. Це наче художник і дизайнер сайту.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:2rem">⚙️</div>
+        <h3>BackEnd</h3>
+        <p style="color:var(--ink-soft)">Працює «за лаштунками»: зберігає дані, рахує, перевіряє паролі. Користувач цього не бачить, але без цього сайт не працює.</p>
+      </div>
+    </div>
+    <div class="story-box">
+      <div class="emoji">🚗</div>
+      <p>Уяви сайт як автомобіль. <b>FrontEnd</b> — це кузов, керма і фари, тобто те, що бачимо зовні. <b>BackEnd</b> — це двигун, який все приводить у рух зсередини. На цьому курсі ми почнемо саме з FrontEnd.</p>
+    </div>
+    <details class="teacher">
+      <summary>Нотатки для вчителя</summary>
+      <p>Запитайте: «Як гадаєте, яка з цих двох ролей вам ближча — більше любите малювати й оформлювати, чи більше любите рахувати й розбиратись, як щось працює зсередини?» Це гарний місток до теми курсу.</p>
+    </details>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 2</span>
+    <h2>Як сайт потрапляє до нас на екран?</h2>
+    <p class="lead">Інтернет — це величезна мережа з мільйонів комп'ютерів у всьому світі. Коли ти відкриваєш сайт, відбувається маленька «поштова» пригода.</p>
+    <div class="card">
+      <div class="story-box"><div class="emoji">✉️</div><p><b>Ти</b> пишеш адресу сайту — це як написати адресу на конверті.</p></div>
+      <div class="story-box"><div class="emoji">📮</div><p>«Лист» летить через Інтернет, наче через величезну пошту, до потрібного будинку.</p></div>
+      <div class="story-box"><div class="emoji">🏤</div><p><b>Сервер</b> — будинок, де «живе» сайт. Він знаходить потрібну сторінку і відправляє відповідь назад.</p></div>
+      <div class="story-box"><div class="emoji">🖥️</div><p><b>Браузер</b> отримує відповідь і малює сторінку в тебе на екрані. Готово!</p></div>
+    </div>
+    <h3 class="block-h">А де живуть відомі сайти?</h3>
+    <p style="color:var(--ink-soft)">Кожен великий сайт, яким ти користуєшся, теж колись був чиєюсь першою сторінкою. Наприклад, сервіс для музики <b>Spotify</b>, сайт іграшок <b>LEGO</b> чи інструмент для дизайну <b>Canva</b> — усі вони побудовані з тих самих HTML-тегів, які ми вивчаємо сьогодні, тільки у величезній кількості.</p>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Блок 3</span>
+    <h2>HTML і CSS — скелет та одяг сайту</h2>
+    <p class="lead">Щоб побудувати сайт, потрібні дві мови.</p>
+    <div class="two-col">
+      <div class="card">
+        <div style="font-size:2rem">🦴</div>
+        <h3>HTML — скелет</h3>
+        <p style="color:var(--ink-soft)">Визначає, <b>де</b> що знаходиться: тут заголовок, тут текст, тут картинка. Без HTML сторінці нема з чого «зібратись».</p>
+      </div>
+      <div class="card">
+        <div style="font-size:2rem">🎨</div>
+        <h3>CSS — одяг і фарби</h3>
+        <p style="color:var(--ink-soft)">Робить сайт гарним: кольори, шрифти, розміри. HTML — це тіло, а CSS — його вбрання.</p>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1.2rem">
+      <div class="story-box">
+        <div class="emoji">🧱</div>
+        <p>Уяви сайт як конструктор LEGO. Кожна деталь — текст, картинка, кнопка — окрема цеглинка. <b>Теги HTML</b> — це спеціальні коробочки, які підказують браузеру: «це заголовок», «це текст», «це список».</p>
+      </div>
+    </div>
+    <h3 class="block-h">Де ми будемо писати код?</h3>
+    <p style="color:var(--ink-soft)">Ми будемо користуватись онлайн-редактором коду (на кшталт CodePen) — це як чарівний зошит: пишеш рядок коду зліва, і одразу бачиш готову сторінку справа. Нічого не потрібно встановлювати на комп'ютер.</p>
+    <details class="teacher">
+      <summary>Нотатки для вчителя: CodePen наживо</summary>
+      <p>Тут варто відкрити CodePen на великому екрані й показати: редактор HTML зліва, результат — справа. Наберіть разом з дітьми перший рядок тексту, щоб вони побачили «ефект живого коду» ще до того, як перейдете до тегів.</p>
+    </details>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--coral) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">Блок 4</span>
+    <h2>Знайомство з тегами-цеглинками</h2>
+    <p class="lead">Кожен тег пишеться в кутових дужках &lt; &gt;. Більшість тегів відкриваються і закриваються — закриваючий виглядає так само, тільки з рискою / на початку. Натисни на картку, щоб перевернути її!</p>
+    <div class="gallery" id="gallery1"></div>
+    <p class="hint">👆 Торкнись картки пальцем або клікни мишкою</p>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Гра</span>
+    <h2>🧩 Склади свою першу сторінку</h2>
+    <p class="lead">Кожен сайт має строгий порядок «коробочок». Натискай на теги в банку знизу в правильному порядку, щоб побудувати структуру сторінки.</p>
+    <div class="seq-bank" id="seqBank1"></div>
+    <div class="seq-result" id="seqResult1">// тут з'явиться твій код...</div>
+    <p class="seq-msg" id="seqMsg1"></p>
+    <button class="next-btn" id="seqReset1" style="margin-top:.8rem; background:var(--coral)">Почати заново</button>
+    <details class="teacher">
+      <summary>Нотатки для вчителя</summary>
+      <p>Якщо дитина плутає порядок — нагадайте правило: «html — найбільша коробка, всередині head і body, а title живе тільки всередині head». Можна паралельно друкувати ці самі рядки в реальному CodePen.</p>
+    </details>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 6%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Блок 5</span>
+    <h2>Спробуй сам: форматуємо текст</h2>
+    <p class="lead">Ось речення. Натискай на кнопки-теги і атрибут style, і дивись, що станеться!</p>
+    <div class="demo-stage"><p id="demoText1">Мій перший сайт — початок великої історії</p></div>
+    <div class="demo-btns">
+      <button class="pill-btn" style="background:var(--grape)" data-fx1="bold">&lt;b&gt;</button>
+      <button class="pill-btn" style="background:var(--sky)" data-fx1="italic">&lt;i&gt;</button>
+      <button class="pill-btn" style="background:var(--sun); color:#4a3200" data-fx1="center">text-align</button>
+      <button class="pill-btn" style="background:var(--coral)" data-fx1="reset1">скинути</button>
+    </div>
+    <div class="demo-btns" id="colorRow1">
+      <button class="swatch" style="background:#1c2541" data-color="#1c2541" title="чорний"></button>
+      <button class="swatch" style="background:#3aa6ff" data-color="#3aa6ff" title="синій"></button>
+      <button class="swatch" style="background:#ff5d73" data-color="#ff5d73" title="червоний"></button>
+      <button class="swatch" style="background:#1fb674" data-color="#1fb674" title="зелений"></button>
+      <button class="swatch" style="background:#ffb703" data-color="#ffb703" title="жовтий"></button>
+    </div>
+    <p class="hint">Колір і вирівнювання змінюються через атрибут <code>style</code>, наприклад: <code>style="color: blue;"</code></p>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Квіз 1</span>
+    <h2>🏆 Перевір себе — Заняття 1</h2>
+    <p class="lead">8 запитань про Інтернет, HTML і перші теги.</p>
+    <div class="quiz-card" id="quizCard1"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Домашнє завдання</span>
+    <h2>🏠 Завдання додому</h2>
+    <div class="card">
+      <p style="color:var(--ink-soft)"><b>Рівень 1.</b> Обери тему для власного сайту (улюблена гра, тварина, хобі) і придумай заголовок &lt;h1&gt; та один абзац &lt;p&gt; про неї.</p>
+      <p style="color:var(--ink-soft)"><b>Рівень 2.</b> Додай ще форматування: зроби одне слово жирним &lt;b&gt;, одне — курсивом &lt;i&gt;, і зміни колір заголовка через <code>style</code>.</p>
+      <p style="color:var(--ink-soft)"><b>Рівень 3.</b> Спробуй вигадати короткий слоган (одне речення) для свого сайту і додати його другим заголовком &lt;h2&gt;.</p>
+    </div>
+    <details class="teacher">
+      <summary>Нотатки для вчителя</summary>
+      <p>Адаптуйте завдання під свою платформу здачі ДЗ (наприклад, MyStat): попросіть скопіювати посилання на проєкт із CodePen (кнопка «Share» → «Copy Link») і вставити в коментар. Нагадайте, що виконання всіх трьох рівнів — привід для додаткової похвали чи винагороди.</p>
+    </details>
+  </div></div>
+</section>
+
+</div><!-- /lesson1 -->
+
+<!-- =================================================================
+     LESSON 2
+================================================================== -->
+<div id="lesson2" hidden>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">План заняття 2 · 80 хв</span>
+    <h2>Що нас сьогодні чекає</h2>
+    <ul class="agenda">
+      <li><span class="time">10 хв</span> Розминка: згадуємо заняття 1</li>
+      <li><span class="time">20 хв</span> Списки: марковані та нумеровані</li>
+      <li><span class="time">20 хв</span> Заголовки &lt;h1&gt;–&lt;h6&gt;: хто головний?</li>
+      <li><span class="time">15 хв</span> Акценти: &lt;strong&gt;, &lt;em&gt;, &lt;br&gt;</li>
+      <li><span class="time">15 хв</span> Великий квіз + чеклист проєкту + ДЗ</li>
+    </ul>
+    <details class="teacher">
+      <summary>Нотатки для вчителя: розминка</summary>
+      <p>Почніть з дружньої розмови: «Хто пам'ятає, з яких «коробочок» складається сайт?», «Який тег ми використовуємо для найголовнішого заголовка?». Нижче — коротка розминка-квіз на 5 запитань із минулого заняття.</p>
+    </details>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Розминка</span>
+    <h2>🔁 Квіз-розминка</h2>
+    <p class="lead">5 швидких запитань — все, що ми вивчили минулого разу.</p>
+    <div class="quiz-card" id="quizCardRecap"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 1</span>
+    <h2>Списки: коли порядок важливий, а коли — ні</h2>
+    <p class="lead">Списками ми користуємось щодня: список покупок, меню в кафе, кроки рецепта. В HTML є два типи списків.</p>
+    <div class="two-col">
+      <div class="card">
+        <div style="font-size:2rem">🔵</div>
+        <h3>&lt;ul&gt; — маркований</h3>
+        <p style="color:var(--ink-soft)">Порядок пунктів <b>не важливий</b>. Наприклад: список улюблених ігор чи тварин. Кожен пункт — це тег &lt;li&gt;.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:2rem">🔢</div>
+        <h3>&lt;ol&gt; — нумерований</h3>
+        <p style="color:var(--ink-soft)">Порядок пунктів <b>важливий</b>. Наприклад: кроки рецепта чи рейтинг топ-5. Теж складається з &lt;li&gt;.</p>
+      </div>
+    </div>
+    <h3 class="block-h">Спробуй сам: обери вигляд маркера</h3>
+    <p class="hint" style="text-align:left; margin-top:0">Це атрибут <code>type</code>, наприклад: <code>&lt;ul type="square"&gt;</code></p>
+    <div class="demo-btns">
+      <button class="pill-btn" style="background:var(--grape)" data-list="ul">&lt;ul&gt; список</button>
+      <button class="pill-btn" style="background:var(--sky)" data-list="ol">&lt;ol&gt; список</button>
+    </div>
+    <div class="demo-btns" id="typeRow"></div>
+    <div class="list-demo-grid">
+      <div class="card"><strong style="display:block; margin-bottom:.5rem">Локації</strong>
+        <ol id="demoList" style="font-size:1.05rem">
+          <li>Mondstadt</li><li>Liyue</li><li>Inazuma</li>
+        </ol>
+      </div>
+      <div class="card">
+        <strong style="display:block; margin-bottom:.5rem">Код, який це створює</strong>
+        <code id="demoListCode" style="white-space:pre-wrap; font-size:.85rem; color:var(--ink-soft)"></code>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Блок 2</span>
+    <h2>Заголовки &lt;h1&gt;–&lt;h6&gt;: хто головний?</h2>
+    <p class="lead">Літера «h» означає <i>heading</i> — заголовок. Що менша цифра — то більший і важливіший заголовок. &lt;h1&gt; на сторінці має бути лише один раз, а далі рівні йдуть по черзі, не перескакуючи.</p>
+    <div class="ladder">
+      <div class="ladder-item" style="font-size:2rem">&lt;h1&gt; Genshin Impact</div>
+      <div class="ladder-item" style="font-size:1.6rem">&lt;h2&gt; Locations</div>
+      <div class="ladder-item" style="font-size:1.3rem">&lt;h3&gt; Mondstadt</div>
+      <div class="ladder-item" style="font-size:1.1rem">&lt;h4&gt; Statue of the Seven</div>
+      <div class="ladder-item" style="font-size:1rem">&lt;h5&gt; невеликий підпис</div>
+      <div class="ladder-item" style="font-size:.88rem">&lt;h6&gt; найменший підпис</div>
+    </div>
+    <h3 class="block-h">Гра: постав заголовки за розміром</h3>
+    <p class="lead" style="margin-top:0">Натискай на теги в банку від найбільшого до найменшого.</p>
+    <div class="seq-bank" id="seqBank2"></div>
+    <div class="seq-result" id="seqResult2">// постав теги по порядку...</div>
+    <p class="seq-msg" id="seqMsg2"></p>
+    <button class="next-btn" id="seqReset2" style="margin-top:.8rem; background:var(--coral)">Почати заново</button>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--coral) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">Блок 3</span>
+    <h2>Акценти: &lt;strong&gt;, &lt;em&gt; і новий рядок &lt;br&gt;</h2>
+    <p class="lead">Ми вже знаємо теги &lt;b&gt; і &lt;i&gt;. &lt;strong&gt; і &lt;em&gt; виглядають так само (жирний і курсив), але ще й «кажуть» браузеру та програмам для людей з порушенням зору: «це справді важливо» або «тут емоція».</p>
+    <div class="gallery" id="gallery2"></div>
+    <h3 class="block-h">Спробуй сам: встав розрив рядка</h3>
+    <div class="demo-stage"><p id="demoBr" style="text-align:left">Перший рядок тексту.Другий рядок тексту.</p></div>
+    <div class="demo-btns">
+      <button class="pill-btn" style="background:var(--grape)" id="brToggle">&lt;br&gt; додати</button>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Гра</span>
+    <h2>🎯 Знайди пару — Заняття 2</h2>
+    <p class="lead">Натисни на тег зліва, а потім на його пояснення справа.</p>
+    <div class="match-wrap">
+      <div id="matchTags2"></div>
+      <div id="matchDefs2"></div>
+    </div>
+    <p class="score-line" id="matchScore2">Знайдено пар: 0 / 6</p>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Чеклист</span>
+    <h2>✅ Мій чеклист сторінки</h2>
+    <p class="lead">Познач, що вже є у твоєму проєкті. Позначки зберігаються у твоєму браузері.</p>
+    <ul class="checklist" id="checklist"></ul>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Великий квіз</span>
+    <h2>🏆 Підсумковий квіз — обидва заняття</h2>
+    <p class="lead">13 запитань: все, що ми вивчили за два заняття.</p>
+    <div class="quiz-card" id="quizCard2"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Домашнє завдання</span>
+    <h2>🏠 Завдання додому</h2>
+    <div class="card">
+      <p style="color:var(--ink-soft)"><b>Рівень 1.</b> Додай на свою сторінку два списки: один марокований &lt;ul&gt; і один нумерований &lt;ol&gt;, кожен мінімум із 3 пунктів.</p>
+      <p style="color:var(--ink-soft)"><b>Рівень 2.</b> Додай підзаголовки &lt;h2&gt; перед кожним списком, не порушуючи порядок рівнів.</p>
+      <p style="color:var(--ink-soft)"><b>Рівень 3.</b> Виділи одне важливе слово через &lt;strong&gt; і одну фразу через &lt;em&gt;, а один занадто довгий абзац розбий тегом &lt;br&gt;.</p>
+    </div>
+    <details class="teacher">
+      <summary>Нотатки для вчителя</summary>
+      <p>Нагадайте алгоритм здачі: кнопка «Share» → «Copy Link» у CodePen → вставити посилання в коментар до ДЗ. Завершіть заняття похвалою конкретних учнів і анонсом наступної теми — стилізація сайту за допомогою CSS.</p>
+    </details>
+  </div></div>
+</section>
+
+</div><!-- /lesson2 -->
+
+<!-- ======================= FOOTER ======================= -->
+<section class="sec footer-band">
+  <div class="wrap"><div class="inner">
+    <h2>Ти впорався з першими кроками у веброзробку! 🎉</h2>
+    <p class="lead" style="color:#f1ecff">Тепер ти знаєш, як працює Інтернет, що таке HTML-теги, як структурувати текст заголовками й списками та як розставляти акценти. Далі на тебе чекає CSS і справжній дизайн сайту!</p>
+    <div class="badge">🧑‍💻 Юний веброзробник</div>
+  </div></div>
+</section>
+
+<script>
+(function(){
+  "use strict";
+
+  // ---------------- Tabs / hash routing ----------------
+  var lesson1 = document.getElementById("lesson1");
+  var lesson2 = document.getElementById("lesson2");
+  var tabBtn1 = document.getElementById("tabBtn1");
+  var tabBtn2 = document.getElementById("tabBtn2");
+  function showLesson(n){
+    lesson1.hidden = n !== 1;
+    lesson2.hidden = n !== 2;
+    tabBtn1.classList.toggle("active", n === 1);
+    tabBtn2.classList.toggle("active", n === 2);
+  }
+  tabBtn1.addEventListener("click", function(){ location.hash = "lesson1"; showLesson(1); });
+  tabBtn2.addEventListener("click", function(){ location.hash = "lesson2"; showLesson(2); });
+  function routeFromHash(){ showLesson(location.hash === "#lesson2" ? 2 : 1); }
+  window.addEventListener("hashchange", routeFromHash);
+  routeFromHash();
+
+  // ---------------- Reusable: flip-card gallery ----------------
+  function buildGallery(containerId, data){
+    var el = document.getElementById(containerId);
+    data.forEach(function(tag){
+      var card = document.createElement("div");
+      card.className = "flip";
+      card.innerHTML =
+        '<div class="flip-inner">'+
+          '<div class="flip-face flip-front"><div style="font-size:1.8rem">'+tag.e+'</div><div class="tagname">'+tag.t+'</div></div>'+
+          '<div class="flip-face flip-back"><b>'+tag.title+'</b>'+tag.d+'</div>'+
+        '</div>';
+      card.addEventListener("click", function(){ card.classList.toggle("on"); });
+      el.appendChild(card);
+    });
+  }
+  buildGallery("gallery1", [
+    {t:"&lt;!DOCTYPE html&gt;", e:"📜", title:"Перший напис", d:"Повідомляє браузеру: «Це сучасний сайт на HTML5». Пишеться першим рядком, без пари."},
+    {t:"&lt;html&gt;", e:"🏠", title:"Будинок сайту", d:"Все на сайті живе всередині &lt;html&gt;...&lt;/html&gt;. Найбільша коробка."},
+    {t:"&lt;head&gt;", e:"🧠", title:"Невидимий мозок", d:"Службова інформація, наприклад назва вкладки. Користувач цього не бачить."},
+    {t:"&lt;title&gt;", e:"🚪", title:"Напис на вкладці", d:"Текст усередині з'являється на вкладці браузера зверху. Живе тільки в &lt;head&gt;."},
+    {t:"&lt;body&gt;", e:"🛋️", title:"Кімната", d:"Тут живе все видиме: текст, картинки, кнопки, списки."},
+    {t:"&lt;h1&gt;", e:"📢", title:"Найгучніший заголовок", d:"Головний заголовок сторінки. Лише один раз на сайті."},
+    {t:"&lt;p&gt;", e:"✏️", title:"Абзац тексту", d:"Звичайний текст-параграф, наприклад опис чи розповідь."},
+    {t:"&lt;b&gt;", e:"🔲", title:"Жирний текст", d:"Робить текст товщим і темнішим — просто для вигляду."},
+    {t:"&lt;i&gt;", e:"🔡", title:"Курсив", d:"Робить текст похилим — теж просто для вигляду."}
+  ]);
+  buildGallery("gallery2", [
+    {t:"&lt;strong&gt;", e:"💪", title:"Силач", d:"Робить текст жирним і показує, що він дуже важливий (розумніший брат &lt;b&gt;)."},
+    {t:"&lt;em&gt;", e:"🤫", title:"Шепіт-курсив", d:"Робить текст похилим і додає йому емоції чи акцент (розумніший брат &lt;i&gt;)."},
+    {t:"&lt;ul&gt;&lt;li&gt;", e:"🔵", title:"Список-кружечки", d:"Маркований список, де порядок пунктів не важливий."},
+    {t:"&lt;ol&gt;&lt;li&gt;", e:"🔢", title:"Список-номери", d:"Нумерований список, де порядок важливий."},
+    {t:"&lt;br&gt;", e:"↩️", title:"Стрибок рядка", d:"Переносить текст на новий рядок, не починаючи новий абзац. Закривати не треба!"},
+    {t:"&lt;h2&gt;…&lt;h6&gt;", e:"🪜", title:"Драбинка підзаголовків", d:"Що більша цифра — то менш важливий заголовок. Рівні не можна перескакувати."}
+  ]);
+
+  // ---------------- Reusable: sequence (build-order) game ----------------
+  function buildSequenceGame(bankId, resultId, msgId, resetId, items, formatLine){
+    var bank = document.getElementById(bankId);
+    var result = document.getElementById(resultId);
+    var msg = document.getElementById(msgId);
+    var pointer = 0;
+    var shuffled = items.slice().sort(function(){ return Math.random()-0.5; });
+
+    function render(){
+      bank.innerHTML = "";
+      shuffled.forEach(function(item){
+        var b = document.createElement("button");
+        b.className = "seq-btn";
+        b.textContent = item.label;
+        if(item.done) b.disabled = true;
+        b.addEventListener("click", function(){
+          if(item.done) return;
+          if(item === items[pointer]){
+            item.done = true;
+            pointer++;
+            renderResult();
+            render();
+            if(pointer === items.length){
+              msg.textContent = "🎉 Чудово! Структура зібрана правильно!";
+              msg.style.color = "var(--good)";
+            }
+          } else {
+            b.classList.add("wrong-flash");
+            msg.textContent = "Хм, спробуй інший тег 🤔";
+            msg.style.color = "var(--bad)";
+            setTimeout(function(){ b.classList.remove("wrong-flash"); }, 300);
+          }
+        });
+        bank.appendChild(b);
+      });
+    }
+    function renderResult(){
+      var lines = items.filter(function(i){ return i.done; }).map(formatLine);
+      result.textContent = lines.length ? lines.join("\n") : "// тут з'явиться твій код...";
+    }
+    document.getElementById(resetId).addEventListener("click", function(){
+      items.forEach(function(i){ i.done = false; });
+      pointer = 0;
+      shuffled = items.slice().sort(function(){ return Math.random()-0.5; });
+      msg.textContent = "";
+      renderResult();
+      render();
+    });
+    render();
+    renderResult();
+  }
+  buildSequenceGame("seqBank1","seqResult1","seqMsg1","seqReset1",
+    [
+      {key:"doctype", label:"<!DOCTYPE html>", indent:0},
+      {key:"html", label:"<html>", indent:0},
+      {key:"head", label:"<head>", indent:1},
+      {key:"title", label:"<title>Мій сайт</title>", indent:2},
+      {key:"bodyopen", label:"<body>", indent:1},
+      {key:"h1", label:"<h1>Привіт, світ!</h1>", indent:2},
+      {key:"p", label:"<p>Це мій перший сайт.</p>", indent:2}
+    ],
+    function(i){ return "  ".repeat(i.indent) + i.label; }
+  );
+  buildSequenceGame("seqBank2","seqResult2","seqMsg2","seqReset2",
+    [
+      {key:"h1", label:"<h1>"},
+      {key:"h2", label:"<h2>"},
+      {key:"h3", label:"<h3>"},
+      {key:"h4", label:"<h4>"},
+      {key:"h5", label:"<h5>"},
+      {key:"h6", label:"<h6>"}
+    ],
+    function(i){ return i.label + " ".repeat(Math.max(1,8-i.label.length)) + "← рівень " + i.label.replace(/\D/g,""); }
+  );
+
+  // ---------------- Lesson 1 live demo (b/i/align/color) ----------------
+  var demoText1 = document.getElementById("demoText1");
+  var s1 = {bold:false, italic:false, center:false, color:null};
+  function renderDemo1(){
+    demoText1.style.fontWeight = s1.bold ? "800" : "400";
+    demoText1.style.fontStyle = s1.italic ? "italic" : "normal";
+    demoText1.style.textAlign = s1.center ? "center" : "left";
+    demoText1.style.color = s1.color || "";
+  }
+  document.querySelectorAll("[data-fx1]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var fx = btn.getAttribute("data-fx1");
+      if(fx === "bold"){ s1.bold = !s1.bold; btn.classList.toggle("active", s1.bold); }
+      else if(fx === "italic"){ s1.italic = !s1.italic; btn.classList.toggle("active", s1.italic); }
+      else if(fx === "center"){ s1.center = !s1.center; btn.classList.toggle("active", s1.center); }
+      else if(fx === "reset1"){
+        s1 = {bold:false, italic:false, center:false, color:null};
+        document.querySelectorAll("[data-fx1]").forEach(function(b){ b.classList.remove("active"); });
+        document.querySelectorAll("#colorRow1 .swatch").forEach(function(b){ b.classList.remove("active"); });
+      }
+      renderDemo1();
+    });
+  });
+  document.querySelectorAll("#colorRow1 .swatch").forEach(function(sw){
+    sw.addEventListener("click", function(){
+      document.querySelectorAll("#colorRow1 .swatch").forEach(function(b){ b.classList.remove("active"); });
+      sw.classList.add("active");
+      s1.color = sw.getAttribute("data-color");
+      renderDemo1();
+    });
+  });
+
+  // ---------------- Lesson 2: list type demo ----------------
+  var demoList = document.getElementById("demoList");
+  var demoListCode = document.getElementById("demoListCode");
+  var typeRow = document.getElementById("typeRow");
+  var listState = {kind:"ol", type:"1"};
+  var types = {
+    ul:[{v:"disc",l:"● disc"},{v:"circle",l:"○ circle"},{v:"square",l:"▪ square"}],
+    ol:[{v:"1",l:"1,2,3"},{v:"A",l:"A,B,C"},{v:"a",l:"a,b,c"},{v:"I",l:"I,II,III"},{v:"i",l:"i,ii,iii"}]
+  };
+  function renderTypeRow(){
+    typeRow.innerHTML = "";
+    types[listState.kind].forEach(function(opt){
+      var b = document.createElement("button");
+      b.className = "pill-btn" + (listState.type === opt.v ? " active" : "");
+      b.style.background = "var(--mint)";
+      b.style.color = "#06241f";
+      b.textContent = opt.l;
+      b.addEventListener("click", function(){ listState.type = opt.v; renderList(); renderTypeRow(); });
+      typeRow.appendChild(b);
+    });
+  }
+  function renderList(){
+    var tag = listState.kind;
+    demoList.outerHTML = '<'+tag+' id="demoList" type="'+listState.type+'" style="font-size:1.05rem"><li>Mondstadt</li><li>Liyue</li><li>Inazuma</li></'+tag+'>';
+    demoList = document.getElementById("demoList");
+    demoListCode.textContent =
+      '<'+tag+' type="'+listState.type+'">\n'+
+      '  <li>Mondstadt</li>\n  <li>Liyue</li>\n  <li>Inazuma</li>\n'+
+      '</'+tag+'>';
+  }
+  document.querySelectorAll("[data-list]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      listState.kind = btn.getAttribute("data-list");
+      listState.type = listState.kind === "ol" ? "1" : "disc";
+      document.querySelectorAll("[data-list]").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      renderTypeRow(); renderList();
+    });
+  });
+  renderTypeRow(); renderList();
+  document.querySelector('[data-list="ol"]').classList.add("active");
+
+  // ---------------- Lesson 2: <br> demo ----------------
+  var brOn = false;
+  var brBtn = document.getElementById("brToggle");
+  var demoBr = document.getElementById("demoBr");
+  brBtn.addEventListener("click", function(){
+    brOn = !brOn;
+    brBtn.classList.toggle("active", brOn);
+    demoBr.innerHTML = brOn
+      ? "Перший рядок тексту.<br>Другий рядок тексту."
+      : "Перший рядок тексту.Другий рядок тексту.";
+  });
+
+  // ---------------- Reusable: matching game ----------------
+  function buildMatchGame(tagsId, defsId, scoreId, pairs){
+    var tagsCol = document.getElementById(tagsId);
+    var defsCol = document.getElementById(defsId);
+    var scoreLine = document.getElementById(scoreId);
+    var shuffledDefs = pairs.slice().sort(function(){ return Math.random()-0.5; });
+    var selectedTag = null, foundCount = 0;
+
+    pairs.forEach(function(pair, idx){
+      var b = document.createElement("button");
+      b.className = "chip tagchip";
+      b.textContent = pair.tag;
+      b.dataset.idx = idx;
+      b.addEventListener("click", function(){
+        if(b.classList.contains("correct")) return;
+        tagsCol.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("sel"); });
+        b.classList.add("sel");
+        selectedTag = b;
+      });
+      tagsCol.appendChild(b);
+    });
+    shuffledDefs.forEach(function(pair){
+      var realIdx = pairs.indexOf(pair);
+      var b = document.createElement("button");
+      b.className = "chip";
+      b.textContent = pair.def;
+      b.dataset.idx = realIdx;
+      b.addEventListener("click", function(){
+        if(!selectedTag || b.classList.contains("correct")) return;
+        if(selectedTag.dataset.idx === b.dataset.idx){
+          selectedTag.classList.remove("sel"); selectedTag.classList.add("correct");
+          b.classList.add("correct");
+          selectedTag.disabled = true; b.disabled = true;
+          foundCount++;
+          scoreLine.textContent = "Знайдено пар: " + foundCount + " / " + pairs.length;
+          selectedTag = null;
+          if(foundCount === pairs.length){
+            scoreLine.textContent = "🎉 Знайдено всі " + pairs.length + " пар! Супер!";
+          }
+        } else {
+          b.classList.add("wrong");
+          setTimeout(function(){ b.classList.remove("wrong"); }, 350);
+        }
+      });
+      defsCol.appendChild(b);
+    });
+  }
+  buildMatchGame("matchTags2","matchDefs2","matchScore2",[
+    {tag:"<strong>", def:"Робить текст жирним і важливим"},
+    {tag:"<em>", def:"Робить текст курсивом із акцентом"},
+    {tag:"<ul>", def:"Список із кружечками"},
+    {tag:"<ol>", def:"Список із номерами"},
+    {tag:"<li>", def:"Один пункт списку"},
+    {tag:"<br>", def:"Переносить рядок без нового абзацу"}
+  ]);
+
+  // ---------------- Checklist (persisted) ----------------
+  var checklistItems = [
+    "Є &lt;!DOCTYPE html&gt; і &lt;html&gt;",
+    "Є &lt;head&gt; з &lt;title&gt;",
+    "Є &lt;body&gt; з усім видимим контентом",
+    "Є головний заголовок &lt;h1&gt;",
+    "Є хоча б один абзац &lt;p&gt;",
+    "Є маркований список &lt;ul&gt;",
+    "Є нумерований список &lt;ol&gt;",
+    "Є виділення &lt;strong&gt; або &lt;em&gt;"
+  ];
+  var checklistEl = document.getElementById("checklist");
+  var saved = {};
+  try{ saved = JSON.parse(localStorage.getItem("htmlLegoChecklist") || "{}"); }catch(e){ saved = {}; }
+  checklistItems.forEach(function(text, i){
+    var li = document.createElement("li");
+    var id = "chk"+i;
+    li.innerHTML = '<input type="checkbox" id="'+id+'"'+(saved[id] ? " checked" : "")+'><label for="'+id+'">'+text+'</label>';
+    checklistEl.appendChild(li);
+    li.querySelector("input").addEventListener("change", function(e){
+      saved[id] = e.target.checked;
+      try{ localStorage.setItem("htmlLegoChecklist", JSON.stringify(saved)); }catch(err){}
+    });
+  });
+
+  // ---------------- Reusable: quiz ----------------
+  function escapeHtml(str){
+    return String(str).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+  }
+  function buildQuiz(containerId, questions, onDone){
+    var container = document.getElementById(containerId);
+    var qIdx = 0, qScore = 0, answered = false;
+    function renderQuiz(){
+      if(qIdx >= questions.length){ renderResult(); return; }
+      answered = false;
+      var q = questions[qIdx];
+      var dots = "";
+      for(var i=0;i<questions.length;i++){ dots += '<div class="dot'+(i<qIdx?" done":"")+'"></div>'; }
+      var optsHtml = q.opts.map(function(o,i){ return '<button class="opt" data-i="'+i+'">'+escapeHtml(o)+'</button>'; }).join("");
+      container.innerHTML =
+        '<div class="progress">'+dots+'</div>'+
+        '<div class="qtext">'+(qIdx+1)+'. '+escapeHtml(q.q)+'</div>'+
+        optsHtml+
+        '<br><button class="next-btn" id="nextBtn_'+containerId+'" disabled>Далі →</button>';
+      var opts = container.querySelectorAll(".opt");
+      opts.forEach(function(btn){
+        btn.addEventListener("click", function(){
+          if(answered) return;
+          answered = true;
+          var i = parseInt(btn.dataset.i,10);
+          opts.forEach(function(o){ o.disabled = true; });
+          if(i === q.correct){ btn.classList.add("correct"); qScore++; }
+          else { btn.classList.add("wrong"); opts[q.correct].classList.add("correct"); }
+          document.getElementById("nextBtn_"+containerId).disabled = false;
+        });
+      });
+      document.getElementById("nextBtn_"+containerId).addEventListener("click", function(){ qIdx++; renderQuiz(); });
+    }
+    function renderResult(){
+      var msg, emoji;
+      if(qScore === questions.length){ msg = "Ідеально! Ти справжній експерт з HTML!"; emoji = "🏆"; }
+      else if(qScore >= questions.length - 2){ msg = "Чудовий результат! Ще трохи практики — і ти профі!"; emoji = "🌟"; }
+      else { msg = "Непоганий старт! Перегляньте картки з тегами ще раз і спробуйте знову."; emoji = "💪"; }
+      container.innerHTML =
+        '<div class="result"><div class="big">'+emoji+'</div>'+
+        '<h3>'+qScore+' / '+questions.length+'</h3>'+
+        '<p style="color:var(--ink-soft)">'+msg+'</p>'+
+        '<button class="next-btn" id="retryBtn_'+containerId+'">Спробувати ще раз</button></div>';
+      document.getElementById("retryBtn_"+containerId).addEventListener("click", function(){ qIdx = 0; qScore = 0; renderQuiz(); });
+      if(onDone) onDone(qScore, questions.length);
+    }
+    renderQuiz();
+  }
+
+  buildQuiz("quizCard1", [
+    {q:"Що таке Інтернет?", opts:["Велика мережа комп'ютерів по всьому світу","Машина для друку книжок","Телевізійна програма","Магазин іграшок"], correct:0},
+    {q:"Хто робить те, що ми бачимо і натискаємо на сайті?", opts:["BackEnd-розробник","FrontEnd-розробник","Сервер","Браузер"], correct:1},
+    {q:"Для чого потрібен тег <html>?", opts:["Робить текст жирним","Позначає весь сайт, як велика коробка","Додає картинку","Змінює колір фону"], correct:1},
+    {q:"Де пишеться текст, який бачить користувач?", opts:["<head>","<title>","<body>","<!DOCTYPE>"], correct:2},
+    {q:"Де живе тег <title>?", opts:["У <body>","У <head>","У <p>","Сам по собі"], correct:1},
+    {q:"Який тег створює найбільший заголовок?", opts:["<h6>","<p>","<li>","<h1>"], correct:3},
+    {q:"Який атрибут змінює колір тексту?", opts:["color","style","title","type"], correct:1},
+    {q:"Скільки разів на сторінці можна використати <h1>?", opts:["Скільки завгодно","Один раз","Два рази","Жодного"], correct:1}
+  ]);
+
+  buildQuiz("quizCardRecap", [
+    {q:"Яка мова відповідає за структуру сайту?", opts:["CSS","HTML","Сервер","Браузер"], correct:1},
+    {q:"Який тег — головна коробка всього сайту?", opts:["<body>","<head>","<html>","<p>"], correct:2},
+    {q:"Де живе видимий текст сайту?", opts:["<head>","<body>","<title>","<!DOCTYPE>"], correct:1},
+    {q:"Який тег робить текст жирним (простий варіант)?", opts:["<i>","<b>","<p>","<br>"], correct:1},
+    {q:"Хто займається зовнішнім виглядом сайту?", opts:["BackEnd","FrontEnd","Сервер","Пошта"], correct:1}
+  ]);
+
+  buildQuiz("quizCard2", [
+    {q:"Який тег створює марокований список (кружечки)?", opts:["<ol>","<ul>","<li>","<br>"], correct:1},
+    {q:"Коли варто використати нумерований список <ol>?", opts:["Коли порядок не важливий","Коли порядок важливий, наприклад кроки рецепта","Тільки для картинок","Ніколи"], correct:1},
+    {q:"Що таке <li>?", opts:["Окремий пункт списку","Головний заголовок","Абзац тексту","Розрив рядка"], correct:0},
+    {q:"Чим <strong> відрізняється від звичайного <b>?", opts:["Нічим не відрізняється","Ще й повідомляє, що текст справді важливий","Робить текст меншим","Видаляє текст"], correct:1},
+    {q:"Який тег додає емоційний акцент курсивом?", opts:["<em>","<ul>","<h1>","<title>"], correct:0},
+    {q:"Що робить тег <br>?", opts:["Видаляє текст","Змінює колір","Переносить текст на новий рядок","Створює список"], correct:2},
+    {q:"Чи можна писати закриваючий тег для <br>?", opts:["Так, обов'язково","Ні, він самозакривний","Тільки у списках","Тільки в заголовках"], correct:1},
+    {q:"Який заголовок по розміру йде одразу після <h1>?", opts:["<h2>","<h6>","<p>","<li>"], correct:0},
+    {q:"Атрибут type=\"square\" підходить для якого тегу?", opts:["<ol>","<ul>","<h1>","<p>"], correct:1},
+    {q:"Атрибут type=\"A\" підходить для якого тегу?", opts:["<ul>","<ol>","<li>","<body>"], correct:1},
+    {q:"Яка мова відповідає за кольори й шрифти сайту?", opts:["HTML","CSS","Сервер","Пошта"], correct:1},
+    {q:"Хто знаходить потрібну сторінку і надсилає її браузеру?", opts:["Сервер","FrontEnd-розробник","Список","Заголовок"], correct:0},
+    {q:"Чому не можна перескакувати рівні заголовків (наприклад, з <h1> одразу на <h3>)?", opts:["Так заведено за правилами структури сторінки","Браузер видалить сайт","Це уповільнює Інтернет","Насправді можна"], correct:0}
+  ]);
+})();
+</script>
+
+</body></html>
