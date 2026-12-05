@@ -143,6 +143,40 @@ details.teacher ul{margin:.4em 0 1em; padding-left:1.2em}
 .result{text-align:center}
 .result .big{font-size:3rem}
 
+/* images demo */
+.img-box{width:220px; height:150px; border-radius:14px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; background:linear-gradient(135deg,var(--sky),var(--mint)); color:#fff; font-weight:800; text-align:center; padding:.6rem; transition:width .25s}
+.img-box.broken{background:var(--bg-card); border:2px dashed var(--bad); color:var(--bad)}
+.img-box small{font-weight:600; opacity:.9}
+
+/* link tab simulation */
+.tab-sim{display:flex; gap:.6rem; align-items:center; justify-content:center; margin-top:1rem; flex-wrap:wrap}
+.browser-tab{background:var(--bg-card); border:1px solid var(--line); border-radius:10px 10px 0 0; padding:.5em 1em; font-size:.85rem; font-weight:700; display:flex; align-items:center; gap:.4rem}
+.browser-tab.new{border-color:var(--grape); color:var(--grape)}
+
+/* selector highlight demo */
+.selector-controls{display:flex; gap:.6rem; flex-wrap:wrap; margin-bottom:1rem}
+.sel-btn{font-family:'Fira Code',monospace; font-weight:700; border:2px solid var(--line); background:var(--bg-card); color:var(--ink); border-radius:999px; padding:.5em 1.1em; cursor:pointer; font-size:.88rem}
+.sel-btn.active{border-color:var(--grape); background:color-mix(in srgb, var(--grape) 16%, var(--bg-card))}
+.mini-page{background:var(--bg-card); border:1px solid var(--line); border-radius:14px; padding:1.4rem}
+.mp-el{padding:.5em .8em; border-radius:10px; margin-bottom:.5em; transition:all .25s; border:2px solid transparent}
+.mp-el.sel-hit{border-color:var(--grape); background:color-mix(in srgb, var(--grape) 16%, var(--bg-card))}
+.mp-el.glow{color:var(--sun); font-weight:800}
+button.mp-el{display:block; font-family:inherit; font-size:1em; cursor:default; background:var(--mint); color:#06241f; font-weight:800; border:2px solid transparent}
+button.mp-el.sel-hit{border-color:var(--grape)}
+.toy-row{display:flex; gap:1rem; flex-wrap:wrap; justify-content:center}
+.toy{width:140px; min-height:120px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.4rem; font-size:2.4rem; text-align:center; margin:0; background:var(--bg); border-radius:14px}
+.toy span{font-size:.82rem; font-family:'Nunito'; font-weight:700; color:var(--ink)}
+.toy small{font-weight:600; color:var(--ink-soft)}
+.toy.sel-hit{transform:scale(1.06); box-shadow:0 4px 0 rgba(0,0,0,.1)}
+
+/* css playground */
+.css-preview{border-radius:16px; padding:2rem 1.4rem; margin-top:1rem; border:1px solid var(--line); transition:all .2s}
+.css-preview h3{margin-bottom:.4rem; transition:all .2s}
+.css-preview p{margin:0; transition:all .2s}
+.ctrl-group{margin-top:1rem}
+.ctrl-label{font-size:.78rem; font-weight:800; letter-spacing:.04em; text-transform:uppercase; color:var(--ink-soft); display:block; margin-bottom:.4rem}
+.code-box{margin-top:1.1rem; background:#10152b; color:#d9f7f2; border-radius:14px; padding:1.1rem 1.2rem; font-family:'Fira Code',monospace; font-size:.85rem; white-space:pre-wrap; line-height:1.7}
+
 .footer-band{background:linear-gradient(160deg,var(--grape),#b89bff); color:#fff; text-align:center}
 .footer-band h2{color:#fff}
 .badge{display:inline-flex; align-items:center; gap:.5rem; background:#fff; color:var(--grape); font-weight:800; padding:.6em 1.3em; border-radius:999px; margin-top:1rem; font-size:1.05rem}
@@ -163,15 +197,17 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
 <section class="hero">
   <div class="wrap"><div class="inner">
     <h1>🧱 Будуємо сайт, як з LEGO!</h1>
-    <p class="lead">Два заняття для юних веброзробників 9–10 років (по 80 хвилин кожне). Дізнаємось, що таке Інтернет і HTML, навчимось читати «цеглинки»-теги та зберемо з них справжню сторінку.</p>
+    <p class="lead">Чотири заняття для юних веброзробників 9–10 років (по 80 хвилин кожне). Від того, що таке Інтернет, до власних зображень, посилань і першого кольорового дизайну на CSS.</p>
     <div class="brick-row">
-      <span class="brick">&lt;html&gt;</span><span class="brick">&lt;head&gt;</span>
-      <span class="brick">&lt;body&gt;</span><span class="brick">&lt;h1&gt;</span>
-      <span class="brick">&lt;ul&gt;</span><span class="brick">&lt;p&gt;</span>
+      <span class="brick">&lt;html&gt;</span><span class="brick">&lt;img&gt;</span>
+      <span class="brick">&lt;a&gt;</span><span class="brick">&lt;h1&gt;</span>
+      <span class="brick">&lt;ul&gt;</span><span class="brick">CSS</span>
     </div>
     <div class="tabbar">
       <button class="tab" id="tabBtn1">📘 Заняття 1<small>Інтернет, HTML, перша сторінка · 80 хв</small></button>
       <button class="tab" id="tabBtn2">📗 Заняття 2<small>Заголовки, списки, акценти · 80 хв</small></button>
+      <button class="tab" id="tabBtn3">🖼️ Заняття 3<small>Зображення, посилання, відео · 80 хв</small></button>
+      <button class="tab" id="tabBtn4">🎨 Заняття 4<small>CSS: кольори, шрифти, селектори · 80 хв</small></button>
     </div>
   </div></div>
 </section>
@@ -260,7 +296,7 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
       </div>
     </div>
     <h3 class="block-h">Де ми будемо писати код?</h3>
-    <p style="color:var(--ink-soft)">Ми будемо користуватись онлайн-редактором коду (на кшталт CodePen) — це як чарівний зошит: пишеш рядок коду зліва, і одразу бачиш готову сторінку справа. Нічого не потрібно встановлювати на комп'ютер.</p>
+    <p style="color:var(--ink-soft)">Ми будемо користуватись онлайн-редактором коду <a href="https://codepen.io" target="_blank" rel="noopener">CodePen</a> — це як чарівний зошит: пишеш рядок коду зліва, і одразу бачиш готову сторінку справа. Нічого не потрібно встановлювати на комп'ютер.</p>
   </div></div>
 </section>
 
@@ -503,11 +539,364 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
 
 </div><!-- /lesson2 -->
 
+<!-- =================================================================
+     LESSON 3
+================================================================== -->
+<div id="lesson3" hidden>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">План заняття 3 · 80 хв</span>
+    <h2>Що нас сьогодні чекає</h2>
+    <ul class="agenda">
+      <li><span class="time">10 хв</span> Вітання + повторення вступного заняття</li>
+      <li><span class="time">15 хв</span> Зображення: &lt;img&gt;, src, alt, width</li>
+      <li><span class="time">15 хв</span> Посилання: &lt;a&gt;, href, target</li>
+      <li><span class="time">10 хв</span> Відео на сторінці: &lt;iframe&gt;</li>
+      <li><span class="time">15 хв</span> Ігри: склади теги картинки й посилання</li>
+      <li><span class="time">15 хв</span> Квіз + підсумки + домашнє завдання</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Розминка</span>
+    <h2>🔁 Пригадаймо найперше заняття</h2>
+    <p class="lead">Минуло вже трохи часу — перевіримо, що залишилось у пам'яті з найпершого заняття про Інтернет та HTML.</p>
+    <div class="card">
+      <p style="color:var(--ink-soft); margin-bottom:.6rem"><b>Запитай дітей усно, перш ніж починати квіз:</b></p>
+      <ul class="agenda">
+        <li><span class="time">?</span> Що таке Інтернет своїми словами?</li>
+        <li><span class="time">?</span> Хто такий FrontEnd-розробник, а хто BackEnd?</li>
+        <li><span class="time">?</span> Яка найбільша «коробочка», в якій живе весь сайт?</li>
+        <li><span class="time">?</span> Де пишеться видимий текст сайту — в &lt;head&gt; чи в &lt;body&gt;?</li>
+      </ul>
+    </div>
+    <h3 class="block-h">А тепер перевіримо себе в квізі</h3>
+    <div class="quiz-card" id="quizCardRecapIntro"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 1</span>
+    <h2>Зображення: &lt;img&gt;, src, alt, width</h2>
+    <p class="lead">Текст — це добре, але сайт стає набагато живішим із картинками. Для цього є тег &lt;img&gt;.</p>
+    <div class="card">
+      <div class="story-box"><div class="emoji">🖼️</div><p><b>&lt;img&gt;</b> — вставляє зображення на сторінку. Цей тег не має пари, що закриває — він сам по собі.</p></div>
+      <div class="story-box"><div class="emoji">📍</div><p><b>src</b> (source) — адреса файлу зображення. Без неї картинка просто не з'явиться.</p></div>
+      <div class="story-box"><div class="emoji">💬</div><p><b>alt</b> — короткий опис картинки. З'являється, якщо зображення не завантажилось, і допомагає людям, які погано бачать.</p></div>
+      <div class="story-box"><div class="emoji">📏</div><p><b>width</b> — ширина зображення. Можна зробити картинку більшою або меншою.</p></div>
+    </div>
+    <h3 class="block-h">Спробуй сам: навіщо потрібен alt?</h3>
+    <p class="hint" style="text-align:left; margin-top:0">Натисни кнопку, щоб «зламати» зображення, і подивись, що покаже браузер замість нього.</p>
+    <div class="demo-stage"><div class="img-box" id="imgBox"><span style="font-size:2rem">🧑‍🚀</span><small>Герой гри</small></div></div>
+    <div class="demo-btns">
+      <button class="pill-btn" style="background:var(--coral)" id="breakImgBtn">Зламати зображення</button>
+      <button class="pill-btn" style="background:var(--sky)" data-w="140">width="140"</button>
+      <button class="pill-btn" style="background:var(--mint)" data-w="220">width="220"</button>
+      <button class="pill-btn" style="background:var(--grape)" data-w="300">width="300"</button>
+    </div>
+    <h3 class="block-h">Міні-тест</h3>
+    <div class="quiz-card" id="quizMiniImg"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Гра</span>
+    <h2>🧩 Склади тег зображення</h2>
+    <p class="lead">Натискай частини тегу в правильному порядку.</p>
+    <div class="seq-bank" id="seqBank3"></div>
+    <div class="seq-result" id="seqResult3">// тут з'явиться твій тег...</div>
+    <p class="seq-msg" id="seqMsg3"></p>
+    <button class="next-btn" id="seqReset3" style="margin-top:.8rem; background:var(--coral)">Почати заново</button>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--coral) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">Блок 2</span>
+    <h2>Посилання: &lt;a&gt;, href, target</h2>
+    <p class="lead">Уяви посилання як двері-портал: натискаєш — і опиняєшся на іншій сторінці чи сайті.</p>
+    <div class="card">
+      <div class="story-box"><div class="emoji">🔗</div><p><b>&lt;a&gt;</b> — створює клікабельне посилання. Текст між &lt;a&gt; і &lt;/a&gt; — це те, на що натискає користувач.</p></div>
+      <div class="story-box"><div class="emoji">🧭</div><p><b>href</b> — адреса, куди веде посилання-портал.</p></div>
+      <div class="story-box"><div class="emoji">🪟</div><p><b>target="_blank"</b> — відкриває портал у новій вкладці, а не замість поточної сторінки.</p></div>
+    </div>
+    <div class="two-col" style="margin-top:1.2rem">
+      <div class="card">
+        <div style="font-size:1.6rem">🌍</div>
+        <h3>Абсолютне посилання</h3>
+        <p style="color:var(--ink-soft)">Веде на повну адресу в інтернеті: <code>https://youtube.com</code>. Використовуємо для переходу на інші сайти.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.6rem">📁</div>
+        <h3>Відносне посилання</h3>
+        <p style="color:var(--ink-soft)">Веде на файл чи сторінку всередині свого ж проєкту, наприклад <code>about.html</code>.</p>
+      </div>
+    </div>
+    <h3 class="block-h">Спробуй сам: чи відкрити нову вкладку?</h3>
+    <div class="demo-btns">
+      <button class="pill-btn" style="background:var(--grape)" id="targetToggle">target="_blank" — вимкнено</button>
+    </div>
+    <div class="tab-sim" id="tabSim">
+      <div class="browser-tab">🌐 Моя сторінка</div>
+    </div>
+    <h3 class="block-h">Міні-тест</h3>
+    <div class="quiz-card" id="quizMiniLink"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 6%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Гра</span>
+    <h2>🧩 Склади тег посилання</h2>
+    <p class="lead">Натискай частини тегу в правильному порядку.</p>
+    <div class="seq-bank" id="seqBank4"></div>
+    <div class="seq-result" id="seqResult4">// тут з'явиться твоє посилання...</div>
+    <p class="seq-msg" id="seqMsg4"></p>
+    <button class="next-btn" id="seqReset4" style="margin-top:.8rem; background:var(--coral)">Почати заново</button>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 3</span>
+    <h2>Відео на сторінці: &lt;iframe&gt;</h2>
+    <p class="lead">Щоб вставити відео (наприклад, з YouTube), використовують тег &lt;iframe&gt; — він вбудовує чуже віконце прямо в твою сторінку.</p>
+    <div class="story-box">
+      <div class="emoji">📺</div>
+      <p>Уяви &lt;iframe&gt; як телевізор, вмонтований у стіну твоєї кімнати: сам телевізор належить іншому каналу (YouTube), але показує він у тебе вдома. Код для нього копіюють з YouTube: кнопка «Share» → «Embed».</p>
+    </div>
+    <h3 class="block-h">Міні-тест</h3>
+    <div class="quiz-card" id="quizMiniIframe"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 6%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Повторення</span>
+    <h2>🗂️ Усі теги й атрибути сьогодні</h2>
+    <p class="lead">Натисни на картку, щоб перевернути її й пригадати, що робить кожен тег чи атрибут.</p>
+    <div class="gallery" id="gallery3"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Гра</span>
+    <h2>🎯 Знайди пару — Заняття 3</h2>
+    <p class="lead">Натисни на тег чи атрибут зліва, а потім на його пояснення справа.</p>
+    <div class="match-wrap">
+      <div id="matchTags3"></div>
+      <div id="matchDefs3"></div>
+    </div>
+    <p class="score-line" id="matchScore3">Знайдено пар: 0 / 8</p>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Квіз 3</span>
+    <h2>🏆 Перевір себе — Заняття 3</h2>
+    <p class="lead">12 запитань про зображення, посилання і відео.</p>
+    <div class="quiz-card" id="quizCard3"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--coral) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">Домашнє завдання</span>
+    <h2>🏠 Завдання додому</h2>
+    <div class="card">
+      <p style="color:var(--ink-soft)"><b>Рівень 1.</b> Згенеруй картинку героя своєї сторінки (наприклад, у ChatGPT) і встав її тегом &lt;img&gt; з правильними src і alt.</p>
+      <p style="color:var(--ink-soft)"><b>Рівень 2.</b> Додай посилання &lt;a&gt; на гру, трейлер або улюблений сайт, обов'язково з target="_blank".</p>
+      <p style="color:var(--ink-soft)"><b>Рівень 3.</b> Знайди на YouTube відео за своєю темою, скопіюй код з кнопки «Share» → «Embed» і встав його через &lt;iframe&gt; на сторінку.</p>
+    </div>
+  </div></div>
+</section>
+
+</div><!-- /lesson3 -->
+
+<!-- =================================================================
+     LESSON 4
+================================================================== -->
+<div id="lesson4" hidden>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">План заняття 4 · 80 хв</span>
+    <h2>Що нас сьогодні чекає</h2>
+    <ul class="agenda">
+      <li><span class="time">10 хв</span> Вітання + повторення заняття 3</li>
+      <li><span class="time">10 хв</span> Що таке CSS: нагадування і поглиблення</li>
+      <li><span class="time">20 хв</span> Селектори: тег, клас, id (інтерактив)</li>
+      <li><span class="time">25 хв</span> Кольори, фон, шрифти, розмір, вирівнювання (CSS-пісочниця)</li>
+      <li><span class="time">10 хв</span> Гра «Знайди пару» + великий підсумковий квіз</li>
+      <li><span class="time">5 хв</span> Домашнє завдання (Junior / Middle / Senior)</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Розминка</span>
+    <h2>🔁 Пригадаймо Заняття 3</h2>
+    <p class="lead">5 запитань про зображення та посилання з минулого разу.</p>
+    <div class="quiz-card" id="quizCardRecap3"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 1</span>
+    <h2>Що таке CSS?</h2>
+    <p class="lead">Пам'ятаєш: HTML — скелет сайту, а CSS — його одяг і фарби. Сьогодні ми вперше по-справжньому «одягнемо» свою сторінку.</p>
+    <div class="card">
+      <div class="story-box">
+        <div class="emoji">🖌️</div>
+        <p>CSS-правило виглядає так: спочатку пишемо, <b>що</b> стилізуємо (селектор), потім у фігурних дужках — <b>як</b> саме, через властивість і значення.</p>
+      </div>
+    </div>
+    <div class="code-box" style="margin-top:1rem">h1 {
+  color: blue;
+  text-align: center;
+}</div>
+    <p class="hint" style="text-align:left">У <a href="https://codepen.io" target="_blank" rel="noopener">CodePen</a> для цього є окрема вкладка CSS поруч із вкладкою HTML — код з неї одразу застосовується до твоєї сторінки.</p>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Блок 2</span>
+    <h2>Кому дати стиль? Знайомимось із селекторами</h2>
+    <p class="lead">Уяви, що на твоїй сторінці стоять різні іграшки: будиночок, кілька машинок і ялинка. Селектор — це просто спосіб сказати браузеру: «ось ЦИМ іграшкам зроби такий вигляд».</p>
+    <div class="three-col">
+      <div class="card">
+        <div style="font-size:1.6rem">🧸</div>
+        <h3 style="font-size:1.05rem">За видом іграшки</h3>
+        <p style="color:var(--ink-soft); font-size:.92rem">«Пофарбуй усі будиночки в синій» — зміниться <b>кожен</b> будиночок на сторінці. Це називають <b>селектором тега</b>, наприклад <code>p</code>.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.6rem">⭐</div>
+        <h3 style="font-size:1.05rem">За наліпкою-стікером</h3>
+        <p style="color:var(--ink-soft); font-size:.92rem">Наклей стікер «блискуче» лише на деякі іграшки (неважливо, будиночок це чи машинка) — стиль отримають тільки вони. Це <b>клас</b>, наприклад <code>.glow</code>.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:1.6rem">🏷️</div>
+        <h3 style="font-size:1.05rem">За особистим іменем</h3>
+        <p style="color:var(--ink-soft); font-size:.92rem">Даєш одній-єдиній іграшці унікальне ім'я на браслеті — стиль дістанеться тільки їй одній. Це <b>id</b>, наприклад <code>#slogan</code>.</p>
+      </div>
+    </div>
+    <h3 class="block-h">Гра: хто відгукнеться на селектор?</h3>
+    <p class="hint" style="text-align:left; margin-top:0">На галявині стоять іграшки. Натисни на один із трьох селекторів і подивись, хто з іграшок «відгукнеться» — підсвітиться рамкою.</p>
+    <div class="selector-controls">
+      <button class="sel-btn" data-sel="p">🧸 за видом (p)</button>
+      <button class="sel-btn" data-sel=".glow">⭐ за стікером (.glow)</button>
+      <button class="sel-btn" data-sel="#slogan">🏷️ за іменем (#slogan)</button>
+    </div>
+    <div class="mini-page" id="miniPage">
+      <div class="toy-row">
+        <p class="mp-el toy">🏠<span>Будиночок</span></p>
+        <p class="mp-el toy">🏰<span>Замок</span></p>
+        <p class="mp-el toy glow">🚗<span>Машинка<br><small>(зі стікером ⭐)</small></span></p>
+        <button class="mp-el toy" id="slogan">🎄<span>Ялинка<br><small>(особисте ім'я)</small></span></button>
+      </div>
+    </div>
+    <p class="hint" id="selHint" style="text-align:left">👆 Спробуй усі три кнопки по черзі!</p>
+    <h3 class="block-h">Міні-тест</h3>
+    <div class="quiz-card" id="quizMiniSelectors"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--coral) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">Блок 3</span>
+    <h2>Кольори, шрифти, розмір і вирівнювання</h2>
+    <p class="lead">Коли ми вже знаємо, КОМУ давати стиль (селектор), настав час дізнатись, ЩО саме можна змінювати. Ось п'ять головних властивостей CSS, з якими ти будеш працювати найчастіше. Натисни на картку, щоб перевернути її!</p>
+    <div class="gallery" id="gallery4"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 6%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Пісочниця</span>
+    <h2>🧪 CSS-пісочниця: стилізуй картку сам</h2>
+    <p class="lead">Ось картка твоєї майбутньої гри. Натискай кнопки нижче — і дивись, як одразу змінюється і сама картка, і готовий CSS-код під нею.</p>
+    <div class="css-preview" id="cssPreview">
+      <h3 id="cssPreviewTitle">Моя гра</h3>
+      <p id="cssPreviewText">Короткий опис моєї гри буде тут.</p>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">🎨 Колір фону картки (background-color)</span>
+      <div class="demo-btns" id="bgRow"></div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">✏️ Колір тексту (color)</span>
+      <div class="demo-btns" id="fgRow"></div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">🔤 Шрифт (font-family)</span>
+      <div class="demo-btns" id="fontRow"></div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">🔠 Розмір тексту (font-size)</span>
+      <div class="demo-btns" id="sizeRow"></div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">↔️ Вирівнювання (text-align)</span>
+      <div class="demo-btns" id="alignRow"></div>
+    </div>
+    <p class="hint" style="text-align:left">Ось що CSS-код твоєї картки виглядає зараз:</p>
+    <div class="code-box" id="cssCode"></div>
+    <h3 class="block-h">Міні-тест</h3>
+    <div class="quiz-card" id="quizMiniCss"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Гра</span>
+    <h2>🎯 Знайди пару — Заняття 4</h2>
+    <p class="lead">Натисни на селектор чи властивість зліва, а потім на пояснення справа.</p>
+    <div class="match-wrap">
+      <div id="matchTags4"></div>
+      <div id="matchDefs4"></div>
+    </div>
+    <p class="score-line" id="matchScore4">Знайдено пар: 0 / 8</p>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Великий квіз</span>
+    <h2>🏆 Підсумковий квіз — усі 4 заняття</h2>
+    <p class="lead">15 запитань: від найпершого заняття до CSS.</p>
+    <div class="quiz-card" id="quizCard4"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Домашнє завдання</span>
+    <h2>🏠 Завдання додому</h2>
+    <div class="card">
+      <p style="color:var(--ink-soft)"><b>Junior.</b> Зміни фон сторінки і колір тексту (background-color, color на body), а заголовку &lt;h1&gt; постав свій колір, розмір і center.</p>
+      <p style="color:var(--ink-soft)"><b>Middle.</b> Додатково зміни шрифт і розмір абзаців, стилізуй &lt;h2&gt; і &lt;li&gt;, створи клас <code>.glow</code> для важливих слів і клас <code>.center</code>, щоб відцентрувати зображення.</p>
+      <p style="color:var(--ink-soft)"><b>Senior.</b> Підбери палітру з 4–5 кольорів на <a href="https://coolors.co" target="_blank" rel="noopener">coolors.co</a>, застався нею для всього сайту, дай слогану унікальний id <code>#slogan</code> зі своїм стилем, оформи посилання і клас <code>.note</code>.</p>
+    </div>
+  </div></div>
+</section>
+
+</div><!-- /lesson4 -->
+
 <!-- ======================= FOOTER ======================= -->
 <section class="sec footer-band">
   <div class="wrap"><div class="inner">
-    <h2>Ти впорався з першими кроками у веброзробку! 🎉</h2>
-    <p class="lead" style="color:#f1ecff">Тепер ти знаєш, як працює Інтернет, що таке HTML-теги, як структурувати текст заголовками й списками та як розставляти акценти. Далі на тебе чекає CSS і справжній дизайн сайту!</p>
+    <h2>Ти пройшов шлях від нуля до власного стилізованого сайту! 🎉</h2>
+    <p class="lead" style="color:#f1ecff">Інтернет, HTML-теги, списки й заголовки, зображення й посилання, а тепер ще й CSS — кольори, шрифти та селектори. Попереду — ще більше дизайну та анімацій!</p>
     <div class="badge">🧑‍💻 Юний веброзробник</div>
   </div></div>
 </section>
@@ -517,19 +906,21 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
   "use strict";
 
   // ---------------- Tabs / hash routing ----------------
-  var lesson1 = document.getElementById("lesson1");
-  var lesson2 = document.getElementById("lesson2");
-  var tabBtn1 = document.getElementById("tabBtn1");
-  var tabBtn2 = document.getElementById("tabBtn2");
+  var lessonEls = {1:document.getElementById("lesson1"),2:document.getElementById("lesson2"),3:document.getElementById("lesson3"),4:document.getElementById("lesson4")};
+  var tabBtns = {1:document.getElementById("tabBtn1"),2:document.getElementById("tabBtn2"),3:document.getElementById("tabBtn3"),4:document.getElementById("tabBtn4")};
   function showLesson(n){
-    lesson1.hidden = n !== 1;
-    lesson2.hidden = n !== 2;
-    tabBtn1.classList.toggle("active", n === 1);
-    tabBtn2.classList.toggle("active", n === 2);
+    [1,2,3,4].forEach(function(i){
+      lessonEls[i].hidden = i !== n;
+      tabBtns[i].classList.toggle("active", i === n);
+    });
   }
-  tabBtn1.addEventListener("click", function(){ location.hash = "lesson1"; showLesson(1); });
-  tabBtn2.addEventListener("click", function(){ location.hash = "lesson2"; showLesson(2); });
-  function routeFromHash(){ showLesson(location.hash === "#lesson2" ? 2 : 1); }
+  [1,2,3,4].forEach(function(i){
+    tabBtns[i].addEventListener("click", function(){ location.hash = "lesson"+i; showLesson(i); });
+  });
+  function routeFromHash(){
+    var m = /^#lesson([1-4])$/.exec(location.hash);
+    showLesson(m ? parseInt(m[1],10) : 1);
+  }
   window.addEventListener("hashchange", routeFromHash);
   routeFromHash();
 
@@ -569,11 +960,13 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
   ]);
 
   // ---------------- Reusable: sequence (build-order) game ----------------
-  function buildSequenceGame(bankId, resultId, msgId, resetId, items, formatLine){
+  function buildSequenceGame(bankId, resultId, msgId, resetId, items, formatLine, joiner, emptyText){
     var bank = document.getElementById(bankId);
     var result = document.getElementById(resultId);
     var msg = document.getElementById(msgId);
     var pointer = 0;
+    var join = joiner === undefined ? "\n" : joiner;
+    var empty = emptyText || "// тут з'явиться твій код...";
     var shuffled = items.slice().sort(function(){ return Math.random()-0.5; });
 
     function render(){
@@ -591,12 +984,12 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
             renderResult();
             render();
             if(pointer === items.length){
-              msg.textContent = "🎉 Чудово! Структура зібрана правильно!";
+              msg.textContent = "🎉 Чудово! Все зібрано правильно!";
               msg.style.color = "var(--good)";
             }
           } else {
             b.classList.add("wrong-flash");
-            msg.textContent = "Хм, спробуй інший тег 🤔";
+            msg.textContent = "Хм, спробуй інший варіант 🤔";
             msg.style.color = "var(--bad)";
             setTimeout(function(){ b.classList.remove("wrong-flash"); }, 300);
           }
@@ -606,7 +999,7 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
     }
     function renderResult(){
       var lines = items.filter(function(i){ return i.done; }).map(formatLine);
-      result.textContent = lines.length ? lines.join("\n") : "// тут з'явиться твій код...";
+      result.textContent = lines.length ? lines.join(join) : empty;
     }
     document.getElementById(resetId).addEventListener("click", function(){
       items.forEach(function(i){ i.done = false; });
@@ -641,6 +1034,29 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
       {key:"h6", label:"<h6>"}
     ],
     function(i){ return i.label + " ".repeat(Math.max(1,8-i.label.length)) + "← рівень " + i.label.replace(/\D/g,""); }
+  );
+  buildSequenceGame("seqBank3","seqResult3","seqMsg3","seqReset3",
+    [
+      {label:"<img"},
+      {label:'src="hero.png"'},
+      {label:'alt="Герой гри"'},
+      {label:'width="220">'}
+    ],
+    function(i){ return i.label; },
+    " ",
+    "// тут з'явиться твій тег..."
+  );
+  buildSequenceGame("seqBank4","seqResult4","seqMsg4","seqReset4",
+    [
+      {label:"<a"},
+      {label:'href="https://mygame.com"'},
+      {label:'target="_blank">'},
+      {label:"Грати в гру"},
+      {label:"</a>"}
+    ],
+    function(i){ return i.label; },
+    " ",
+    "// тут з'явиться твоє посилання..."
   );
 
   // ---------------- Lesson 1 live demo (b/i/align/color) ----------------
@@ -729,6 +1145,154 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
       : "Перший рядок тексту.Другий рядок тексту.";
   });
 
+  // ---------------- Lesson 3: image alt / width demo ----------------
+  var imgBox = document.getElementById("imgBox");
+  var imgBroken = false;
+  document.getElementById("breakImgBtn").addEventListener("click", function(btnEvt){
+    imgBroken = !imgBroken;
+    imgBox.classList.toggle("broken", imgBroken);
+    imgBox.innerHTML = imgBroken
+      ? '<span style="font-size:1.6rem">🚫</span><small>alt="Герой гри"</small>'
+      : '<span style="font-size:2rem">🧑‍🚀</span><small>Герой гри</small>';
+    btnEvt.currentTarget.textContent = imgBroken ? "Повернути зображення" : "Зламати зображення";
+  });
+  document.querySelectorAll("[data-w]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      imgBox.style.width = btn.getAttribute("data-w") + "px";
+      document.querySelectorAll("[data-w]").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+    });
+  });
+
+  // ---------------- Lesson 3: link target="_blank" demo ----------------
+  var targetOn = false;
+  var targetBtn = document.getElementById("targetToggle");
+  var tabSim = document.getElementById("tabSim");
+  targetBtn.addEventListener("click", function(){
+    targetOn = !targetOn;
+    targetBtn.classList.toggle("active", targetOn);
+    targetBtn.textContent = targetOn ? 'target="_blank" — увімкнено' : 'target="_blank" — вимкнено';
+    tabSim.innerHTML = targetOn
+      ? '<div class="browser-tab">🌐 Моя сторінка</div><div class="browser-tab new">🎮 Гра (нова вкладка)</div>'
+      : '<div class="browser-tab new">🎮 Гра (та сама вкладка)</div>';
+  });
+
+  // ---------------- Lesson 3 & 4: tag galleries ----------------
+  buildGallery("gallery3", [
+    {t:"&lt;img&gt;", e:"🖼️", title:"Вікно-картинка", d:"Вставляє зображення на сторінку. Не має закриваючого тегу."},
+    {t:"src", e:"📍", title:"Адреса файлу", d:"Атрибут тегу &lt;img&gt; — звідки взяти зображення. Без нього картинки не буде."},
+    {t:"alt", e:"💬", title:"Текст-підказка", d:"Опис картинки, який з'явиться, якщо вона не завантажилась."},
+    {t:"width", e:"📏", title:"Ширина", d:"Атрибут, що задає розмір зображення в пікселях."},
+    {t:"&lt;a&gt;", e:"🔗", title:"Двері-портал", d:"Створює клікабельне посилання на іншу сторінку чи сайт."},
+    {t:"href", e:"🧭", title:"Куди веде портал", d:"Атрибут тегу &lt;a&gt; — адреса переходу."},
+    {t:"target", e:"🪟", title:"Нова вкладка", d:"Значення \"_blank\" відкриває посилання в новій вкладці браузера."},
+    {t:"&lt;iframe&gt;", e:"📺", title:"Вбудований телевізор", d:"Вставляє чужу сторінку чи відео (наприклад, із YouTube) прямо в твою."}
+  ]);
+  buildGallery("gallery4", [
+    {t:"тег p, h1…", e:"🏷️", title:"Селектор тега", d:"Стилізує всі елементи цього типу одразу на всій сторінці."},
+    {t:".glow", e:"✨", title:"Селектор класу", d:"Стилізує лише елементи з цим класом. Можна навішати на кілька елементів."},
+    {t:"#slogan", e:"🆔", title:"Селектор id", d:"Стилізує лише один унікальний елемент на сторінці."},
+    {t:"background-color", e:"🎨", title:"Колір фону", d:"Змінює фон елемента, наприклад усієї сторінки (body)."},
+    {t:"color", e:"🖊️", title:"Колір тексту", d:"Змінює колір самого тексту."},
+    {t:"font-size", e:"🔠", title:"Розмір тексту", d:"Робить текст більшим або меншим."},
+    {t:"font-family", e:"🔤", title:"Шрифт", d:"Обирає, яким накресленням малювати літери."},
+    {t:"text-align", e:"↔️", title:"Вирівнювання", d:"Розміщує текст ліворуч, по центру чи праворуч."}
+  ]);
+
+  // ---------------- Lesson 4: selector highlight demo ----------------
+  var miniPage = document.getElementById("miniPage");
+  var selHint = document.getElementById("selHint");
+  var selMessages = {
+    "p": "🧸 Селектор p вибрав УСІ іграшки цього виду: Будиночок, Замок і Машинку. Ялинка — не p (вона кнопка), тому лишилась спокійною.",
+    ".glow": "⭐ Селектор .glow вибрав тільки Машинку — бо тільки на неї наклеєний стікер «блискуче».",
+    "#slogan": "🏷️ Селектор #slogan вибрав тільки Ялинку — у неї унікальне особисте ім'я, яке більше нікому не належить."
+  };
+  document.querySelectorAll(".sel-btn").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      document.querySelectorAll(".sel-btn").forEach(function(b){ b.classList.remove("active"); });
+      btn.classList.add("active");
+      miniPage.querySelectorAll(".mp-el").forEach(function(el){ el.classList.remove("sel-hit"); });
+      miniPage.querySelectorAll(btn.getAttribute("data-sel")).forEach(function(el){ el.classList.add("sel-hit"); });
+      selHint.textContent = selMessages[btn.getAttribute("data-sel")] || "";
+    });
+  });
+
+  // ---------------- Lesson 4: CSS playground ----------------
+  (function(){
+    var preview = document.getElementById("cssPreview");
+    var cssCode = document.getElementById("cssCode");
+    var st = {bg:"#ffffff", fg:"#1c2541", font:"'Nunito', sans-serif", fontLabel:"Nunito (звичайний)", size:"1rem", sizeLabel:"medium", align:"left"};
+
+    function makeRow(containerId, options, onPick){
+      var row = document.getElementById(containerId);
+      options.forEach(function(opt){
+        var b = document.createElement("button");
+        if(opt.swatch){
+          b.className = "swatch";
+          b.style.background = opt.swatch;
+          b.title = opt.label;
+        } else {
+          b.className = "pill-btn";
+          b.style.background = opt.bg || "var(--grape)";
+          if(opt.fg) b.style.color = opt.fg;
+          b.textContent = opt.label;
+        }
+        b.addEventListener("click", function(){
+          row.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+          onPick(opt);
+        });
+        row.appendChild(b);
+      });
+    }
+    function renderPreview(){
+      preview.style.background = st.bg;
+      preview.style.color = st.fg;
+      preview.style.fontFamily = st.font;
+      preview.style.fontSize = st.size;
+      preview.style.textAlign = st.align;
+      cssCode.textContent =
+        ".my-card {\n" +
+        "  background-color: " + st.bg + ";\n" +
+        "  color: " + st.fg + ";\n" +
+        "  font-family: " + st.font + ";\n" +
+        "  font-size: " + st.size + ";\n" +
+        "  text-align: " + st.align + ";\n" +
+        "}";
+    }
+    makeRow("bgRow", [
+      {swatch:"#ffffff", label:"білий", v:"#ffffff"},
+      {swatch:"#eef6ff", label:"блакитний", v:"#eef6ff"},
+      {swatch:"#1c2541", label:"темний", v:"#1c2541"},
+      {swatch:"#fff3d6", label:"кремовий", v:"#fff3d6"},
+      {swatch:"#ece3ff", label:"лавандовий", v:"#ece3ff"}
+    ], function(opt){ st.bg = opt.v; renderPreview(); });
+    makeRow("fgRow", [
+      {swatch:"#1c2541", label:"темний", v:"#1c2541"},
+      {swatch:"#3aa6ff", label:"синій", v:"#3aa6ff"},
+      {swatch:"#ff5d73", label:"червоний", v:"#ff5d73"},
+      {swatch:"#1fb674", label:"зелений", v:"#1fb674"},
+      {swatch:"#ffffff", label:"білий", v:"#ffffff"}
+    ], function(opt){ st.fg = opt.v; renderPreview(); });
+    makeRow("fontRow", [
+      {label:"Nunito", bg:"var(--grape)", v:"'Nunito', sans-serif"},
+      {label:"Baloo 2", bg:"var(--sky)", v:"'Baloo 2', sans-serif"},
+      {label:"Fira Code", bg:"var(--mint)", fg:"#06241f", v:"'Fira Code', monospace"},
+      {label:"Georgia", bg:"var(--sun)", fg:"#4a3200", v:"Georgia, serif"}
+    ], function(opt){ st.font = opt.v; renderPreview(); });
+    makeRow("sizeRow", [
+      {label:"маленький", bg:"var(--grape)", v:"0.85rem"},
+      {label:"середній", bg:"var(--sky)", v:"1rem"},
+      {label:"великий", bg:"var(--mint)", fg:"#06241f", v:"1.3rem"}
+    ], function(opt){ st.size = opt.v; renderPreview(); });
+    makeRow("alignRow", [
+      {label:"ліворуч", bg:"var(--grape)", v:"left"},
+      {label:"по центру", bg:"var(--sky)", v:"center"},
+      {label:"праворуч", bg:"var(--mint)", fg:"#06241f", v:"right"}
+    ], function(opt){ st.align = opt.v; renderPreview(); });
+    renderPreview();
+  })();
+
   // ---------------- Reusable: matching game ----------------
   function buildMatchGame(tagsId, defsId, scoreId, pairs){
     var tagsCol = document.getElementById(tagsId);
@@ -783,6 +1347,26 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
     {tag:"<ol>", def:"Список із номерами"},
     {tag:"<li>", def:"Один пункт списку"},
     {tag:"<br>", def:"Переносить рядок без нового абзацу"}
+  ]);
+  buildMatchGame("matchTags3","matchDefs3","matchScore3",[
+    {tag:"<img>", def:"Вставляє зображення на сторінку"},
+    {tag:"src", def:"Адреса файлу зображення"},
+    {tag:"alt", def:"Опис, якщо картинка не завантажилась"},
+    {tag:"width", def:"Ширина зображення"},
+    {tag:"<a>", def:"Створює клікабельне посилання"},
+    {tag:"href", def:"Адреса, куди веде посилання"},
+    {tag:'target="_blank"', def:"Відкриває посилання в новій вкладці"},
+    {tag:"<iframe>", def:"Вбудовує відео чи іншу сторінку"}
+  ]);
+  buildMatchGame("matchTags4","matchDefs4","matchScore4",[
+    {tag:"p, h1 (тег)", def:"Стилізує всі елементи цього типу"},
+    {tag:".glow (клас)", def:"Стилізує елементи з цим класом"},
+    {tag:"#slogan (id)", def:"Стилізує один унікальний елемент"},
+    {tag:"background-color", def:"Колір фону елемента"},
+    {tag:"color", def:"Колір тексту"},
+    {tag:"font-size", def:"Розмір тексту"},
+    {tag:"font-family", def:"Шрифт тексту"},
+    {tag:"text-align: center", def:"Вирівнює текст по центру"}
   ]);
 
   // ---------------- Checklist (persisted) ----------------
@@ -892,6 +1476,76 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
     {q:"Яка мова відповідає за кольори й шрифти сайту?", opts:["HTML","CSS","Сервер","Пошта"], correct:1},
     {q:"Хто знаходить потрібну сторінку і надсилає її браузеру?", opts:["Сервер","FrontEnd-розробник","Список","Заголовок"], correct:0},
     {q:"Чому не можна перескакувати рівні заголовків (наприклад, з <h1> одразу на <h3>)?", opts:["Так заведено за правилами структури сторінки","Браузер видалить сайт","Це уповільнює Інтернет","Насправді можна"], correct:0}
+  ]);
+
+  buildQuiz("quizCardRecapIntro", [
+    {q:"Що таке Інтернет?", opts:["Величезна мережа комп'ютерів по всьому світу","Один великий комп'ютер","Програма для малювання","Вид телефону"], correct:0},
+    {q:"Хто знаходить потрібну сторінку і надсилає її браузеру?", opts:["Сервер","Клавіатура","Список","Заголовок"], correct:0},
+    {q:"Хто з розробників відповідає за те, що ми бачимо й натискаємо на сайті?", opts:["BackEnd","FrontEnd","Поштар","Сервер"], correct:1},
+    {q:"Яка мова відповідає за структуру («скелет») сайту?", opts:["CSS","HTML","Поштова мова","Жодна"], correct:1},
+    {q:"Який тег — найбільша коробка, в якій живе весь сайт?", opts:["<body>","<head>","<html>","<p>"], correct:2},
+    {q:"Де пишеться головний заголовок сторінки?", opts:["<h1>","<title>","<head>","<!DOCTYPE>"], correct:0}
+  ]);
+
+  buildQuiz("quizMiniImg", [
+    {q:"Який атрибут вказує адресу файлу картинки?", opts:["alt","src","href","width"], correct:1},
+    {q:"Що показує браузер, якщо зображення не завантажилось?", opts:["Нічого","Текст із alt","Чорний екран","Інше зображення"], correct:1}
+  ]);
+  buildQuiz("quizMiniLink", [
+    {q:"Який атрибут вказує, куди веде посилання?", opts:["src","alt","href","width"], correct:2},
+    {q:"Що робить target=\"_blank\"?", opts:["Відкриває нову вкладку","Видаляє посилання","Змінює колір","Збільшує текст"], correct:0}
+  ]);
+  buildQuiz("quizMiniIframe", [
+    {q:"Який тег вбудовує відео з YouTube на сторінку?", opts:["<a>","<img>","<iframe>","<video>"], correct:2}
+  ]);
+  buildQuiz("quizMiniSelectors", [
+    {q:"Який селектор вибере ВСІ іграшки одного виду?", opts:["Селектор тега","Селектор класу","Селектор id","Жоден"], correct:0},
+    {q:"Скільки елементів може мати однаковий id?", opts:["Скільки завгодно","Лише один","Два","Три"], correct:1}
+  ]);
+  buildQuiz("quizMiniCss", [
+    {q:"Яка властивість змінює колір фону?", opts:["color","background-color","font-size","text-align"], correct:1},
+    {q:"Яка властивість змінює шрифт тексту?", opts:["font-family","color","width","href"], correct:0}
+  ]);
+
+  buildQuiz("quizCard3", [
+    {q:"Який тег вставляє зображення на сторінку?", opts:["<a>","<img>","<iframe>","<picture>"], correct:1},
+    {q:"Який атрибут вказує адресу файлу зображення?", opts:["href","alt","src","width"], correct:2},
+    {q:"Для чого потрібен атрибут alt?", opts:["Змінює розмір картинки","Показує опис, якщо картинка не завантажилась","Робить картинку кольоровою","Видаляє картинку"], correct:1},
+    {q:"Який атрибут змінює ширину зображення?", opts:["width","height","size","alt"], correct:0},
+    {q:"Який тег створює клікабельне посилання?", opts:["<link>","<a>","<href>","<url>"], correct:1},
+    {q:"Який атрибут тегу <a> вказує, куди веде посилання?", opts:["src","href","target","alt"], correct:1},
+    {q:"Що робить target=\"_blank\"?", opts:["Видаляє посилання","Відкриває посилання в новій вкладці","Робить посилання кольоровим","Закриває сторінку"], correct:1},
+    {q:"Яке посилання веде на повну адресу в інтернеті (https://...)?", opts:["Відносне","Абсолютне","Внутрішнє","Коротке"], correct:1},
+    {q:"Яке посилання веде на файл усередині свого ж проєкту?", opts:["Абсолютне","Відносне","Зовнішнє","Головне"], correct:1},
+    {q:"Який тег вбудовує відео з YouTube на сторінку?", opts:["<video>","<img>","<iframe>","<a>"], correct:2},
+    {q:"Текст між <a> і </a> — це що?", opts:["Адреса сайту","Те, на що натискає користувач","Назва картинки","Службова інформація"], correct:1},
+    {q:"Чи має тег <img> закриваючу пару?", opts:["Так, завжди","Ні, він сам по собі","Тільки у посиланнях","Тільки з alt"], correct:1}
+  ]);
+
+  buildQuiz("quizCardRecap3", [
+    {q:"Який тег вставляє зображення?", opts:["<a>","<img>","<iframe>","<p>"], correct:1},
+    {q:"Який атрибут показує опис картинки, якщо вона не завантажилась?", opts:["src","alt","href","width"], correct:1},
+    {q:"Який атрибут відкриває посилання в новій вкладці?", opts:["target=\"_blank\"","src","alt","width"], correct:0},
+    {q:"Яке посилання починається з https://?", opts:["Відносне","Абсолютне","Коротке","Внутрішнє"], correct:1},
+    {q:"Який тег вбудовує відео на сторінку?", opts:["<video>","<iframe>","<img>","<a>"], correct:1}
+  ]);
+
+  buildQuiz("quizCard4", [
+    {q:"Що таке Інтернет?", opts:["Величезна мережа комп'ютерів по всьому світу","Один великий комп'ютер","Вид телефону","Програма для малювання"], correct:0},
+    {q:"Яка мова відповідає за структуру сайту?", opts:["CSS","HTML","Сервер","Пошта"], correct:1},
+    {q:"Який тег створює найбільший заголовок?", opts:["<h6>","<h1>","<p>","<li>"], correct:1},
+    {q:"Який тег вставляє зображення?", opts:["<a>","<img>","<iframe>","<link>"], correct:1},
+    {q:"Який атрибут тегу <a> вказує адресу переходу?", opts:["src","href","alt","width"], correct:1},
+    {q:"Що робить target=\"_blank\"?", opts:["Закриває вкладку","Відкриває посилання в новій вкладці","Видаляє посилання","Змінює колір"], correct:1},
+    {q:"Яка мова відповідає за кольори, шрифти й розміри сайту?", opts:["HTML","CSS","Сервер","Браузер"], correct:1},
+    {q:"Який селектор CSS стилізує всі елементи одного тегу, наприклад усі <p>?", opts:["Селектор класу","Селектор тега","Селектор id","Жоден"], correct:1},
+    {q:"Яким символом на початку позначається селектор класу?", opts:[".", "#", "@", "&"], correct:0},
+    {q:"Яким символом на початку позначається селектор id?", opts:[".", "#", "@", "&"], correct:1},
+    {q:"Яка властивість CSS змінює колір фону?", opts:["color","background-color","font-size","text-align"], correct:1},
+    {q:"Яка властивість CSS змінює колір тексту?", opts:["background-color","color","font-family","width"], correct:1},
+    {q:"Яка властивість CSS вирівнює текст по центру?", opts:["text-align: center","color: center","font-size: center","align: middle"], correct:0},
+    {q:"Скільки разів можна використати один і той самий id на сторінці?", opts:["Скільки завгодно","Лише один раз","Два рази","Жодного"], correct:1},
+    {q:"Скільки елементів можна позначити одним і тим самим класом?", opts:["Тільки один","Скільки завгодно","Рівно два","Жодного"], correct:1}
   ]);
 })();
 </script>
