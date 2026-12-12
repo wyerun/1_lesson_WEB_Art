@@ -187,6 +187,37 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
 .mint-eye{background:#d9f7f2; color:#0d6b60}
 .coral-eye{background:#ffe2e6; color:#b4283c}
 .grape-eye{background:#ece3ff; color:#5a35c4}
+
+/* box model playground (lesson 5) */
+.bm-stage{display:flex; align-items:center; justify-content:center; padding:2rem 1rem; min-height:220px}
+.bm-margin{background:repeating-linear-gradient(45deg, color-mix(in srgb, var(--sun) 25%, transparent), color-mix(in srgb, var(--sun) 25%, transparent) 8px, transparent 8px, transparent 16px); border-radius:18px; transition:all .25s}
+.bm-border{background:color-mix(in srgb, var(--coral) 20%, transparent); border-radius:14px; transition:all .25s}
+.bm-padding{background:color-mix(in srgb, var(--mint) 35%, var(--bg-card)); border-radius:10px; transition:all .25s; display:flex; align-items:center; justify-content:center}
+.bm-content{background:var(--bg-card); border:2px dashed var(--ink-soft); border-radius:8px; padding:.8rem 1.2rem; font-weight:800; text-align:center; font-size:.9rem}
+.bm-legend{display:flex; gap:.8rem; flex-wrap:wrap; justify-content:center; margin-top:.6rem; font-size:.78rem; font-weight:700}
+.bm-legend span{display:inline-flex; align-items:center; gap:.4rem}
+.bm-legend i{width:14px; height:14px; border-radius:4px; display:inline-block}
+
+/* photo lineup demo (lesson 5) */
+.photo-row{display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1rem; transition:all .2s}
+.photo-row.stacked{flex-direction:column}
+.demo-photo{background:linear-gradient(135deg,var(--sky),var(--mint)); color:#fff; font-weight:800; border-radius:12px; display:flex; align-items:center; justify-content:center; text-align:center; padding:1.2rem; font-size:.85rem}
+.photo-row:not(.stacked) .demo-photo{width:31%}
+.photo-row.stacked .demo-photo{width:100%}
+
+/* button demo (lesson 6) */
+.btn-playground{background:var(--bg-card); border:1px solid var(--line); border-radius:20px; padding:1.4rem; margin-top:1rem}
+.btn-stage{background:var(--bg); border:1px solid var(--line); border-radius:16px; padding:1.8rem 1.4rem; margin:0 0 .4rem; text-align:center; position:sticky; top:.6rem; z-index:3}
+.btn-playground .ctrl-group{margin-top:1.1rem}
+.demo-btn{display:inline-block; border:none; cursor:pointer; font-family:'Baloo 2',sans-serif; font-weight:700; font-size:1.05rem; padding:.75em 1.8em; border-radius:12px; background:var(--grape); color:#fff; box-shadow:0 6px 0 rgba(0,0,0,.2); transition:background .3s, transform .08s, box-shadow .08s}
+.demo-btn:active{transform:translateY(5px); box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.demo-btn.flat{border-radius:0}
+.demo-btn.pill{border-radius:999px}
+.demo-btn.no-shadow{box-shadow:none}
+.demo-btn.play{background:var(--mint); color:#06241f}
+.btn-caption{margin-top:1rem; font-weight:800; min-height:1.4em; color:var(--ink-soft)}
+.btn-row{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.4rem}
+
 [hidden]{display:none!important}
 </style>
 
@@ -197,17 +228,20 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
 <section class="hero">
   <div class="wrap"><div class="inner">
     <h1>🧱 Будуємо сайт, як з LEGO!</h1>
-    <p class="lead">Чотири заняття для юних веброзробників 9–10 років (по 80 хвилин кожне). Від того, що таке Інтернет, до власних зображень, посилань і першого кольорового дизайну на CSS.</p>
+    <p class="lead">Шість занять для юних веброзробників 9–10 років (по 80 хвилин кожне). Від того, що таке Інтернет, до власних зображень, посилань, кольорового дизайну на CSS, блоків-коробок і живих кнопок.</p>
     <div class="brick-row">
       <span class="brick">&lt;html&gt;</span><span class="brick">&lt;img&gt;</span>
       <span class="brick">&lt;a&gt;</span><span class="brick">&lt;h1&gt;</span>
       <span class="brick">&lt;ul&gt;</span><span class="brick">CSS</span>
+      <span class="brick">&lt;div&gt;</span><span class="brick">button</span>
     </div>
     <div class="tabbar">
       <button class="tab" id="tabBtn1">📘 Заняття 1<small>Інтернет, HTML, перша сторінка · 80 хв</small></button>
       <button class="tab" id="tabBtn2">📗 Заняття 2<small>Заголовки, списки, акценти · 80 хв</small></button>
       <button class="tab" id="tabBtn3">🖼️ Заняття 3<small>Зображення, посилання, відео · 80 хв</small></button>
       <button class="tab" id="tabBtn4">🎨 Заняття 4<small>CSS: кольори, шрифти, селектори · 80 хв</small></button>
+      <button class="tab" id="tabBtn5">📦 Заняття 5<small>Блоки, коробки й макет · 80 хв</small></button>
+      <button class="tab" id="tabBtn6">🔘 Заняття 6<small>Живі кнопки й посилання · 80 хв</small></button>
     </div>
   </div></div>
 </section>
@@ -892,11 +926,313 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
 
 </div><!-- /lesson4 -->
 
+<!-- =================================================================
+     LESSON 5
+================================================================== -->
+<div id="lesson5" hidden>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">План заняття 5 · 80 хв</span>
+    <h2>Що нас сьогодні чекає</h2>
+    <ul class="agenda">
+      <li><span class="time">10 хв</span> Пригадуємо CSS із заняття 4 (квіз)</li>
+      <li><span class="time">15 хв</span> Тег &lt;div&gt; — коробка для всього</li>
+      <li><span class="time">20 хв</span> Box model: з чого складається коробка (гра-пісочниця)</li>
+      <li><span class="time">10 хв</span> Центруємо коробку на сторінці</li>
+      <li><span class="time">15 хв</span> Ставимо фото в один рядок (inline-block)</li>
+      <li><span class="time">10 хв</span> Гра «З'єднай пару» + квіз + домашнє завдання</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Пригадай заняття 4</span>
+    <h2>🧠 Швидкий квіз на пригадування</h2>
+    <p class="lead">Перш ніж йти далі — перевіримо, що залишилось у пам'яті з минулого заняття про CSS.</p>
+    <div class="quiz-card" id="quizCardRecap5"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Блок 1</span>
+    <h2>Сайт — це коробки всередині коробок</h2>
+    <p class="lead">Досі ми розставляли на сторінці окремі речі: заголовки, текст, картинки. А що, якщо потрібно згрупувати кілька речей РАЗОМ в одну коробку, щоб стилізувати їх усі одночасно?</p>
+    <div class="story-box">
+      <div class="emoji">📦</div>
+      <p>Тег <code>&lt;div&gt;</code> — це порожня коробка без власного вигляду. Сама по собі вона нічого не змінює, але ти можеш покласти в неї будь-що (текст, картинку, список) і дати коробці клас, щоб розмалювати її одразу всю.</p>
+    </div>
+    <div class="card" style="margin-top:1.2rem">
+      <h3 class="block-h">Коробки можна класти одна в одну</h3>
+      <p style="color:var(--ink-soft)">Як матрьошка: велика коробка <code>&lt;div class="page"&gt;</code> може містити середню коробку <code>&lt;div class="card"&gt;</code>, а всередині неї — заголовок, текст і посилання. Головне правило лишається тим самим: <b>кожен відкритий тег треба закрити</b>, інакше наступні коробки «розсиплються».</p>
+    </div>
+    <div class="gallery" id="gallery5"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Блок 2</span>
+    <h2>🎁 Box model: з чого складається коробка</h2>
+    <p class="lead">У кожної коробки на сайті є 4 шари, як у подарунку під ялинкою.</p>
+    <div class="card">
+      <div class="story-box"><div class="emoji">🎁</div><p><b>Вміст (content)</b> — сам подарунок: текст або картинка всередині.</p></div>
+      <div class="story-box"><div class="emoji">🧻</div><p><b>Padding</b> — м'який наповнювач між подарунком і коробкою, щоб не тисло.</p></div>
+      <div class="story-box"><div class="emoji">📦</div><p><b>Border</b> — сама коробка, її стінка. Можна зробити товщою, кольоровою, пунктирною.</p></div>
+      <div class="story-box"><div class="emoji">🛍️</div><p><b>Margin</b> — відстань між твоєю коробкою і сусідніми коробками на полиці.</p></div>
+    </div>
+    <h3 class="block-h">🧪 Пісочниця: збери свою коробку</h3>
+    <p style="color:var(--ink-soft)">Натискай кнопки й дивись, як змінюється коробка і код CSS під нею.</p>
+    <div class="bm-stage">
+      <div class="bm-margin" id="bmMargin">
+        <div class="bm-border" id="bmBorder">
+          <div class="bm-padding" id="bmPadding">
+            <div class="bm-content">🎁 Вміст</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="bm-legend">
+      <span><i style="background:color-mix(in srgb, var(--sun) 45%, var(--bg-card))"></i>margin</span>
+      <span><i style="background:color-mix(in srgb, var(--coral) 45%, var(--bg-card))"></i>border</span>
+      <span><i style="background:color-mix(in srgb, var(--mint) 55%, var(--bg-card))"></i>padding</span>
+      <span><i style="background:var(--bg-card); border:1px dashed var(--ink-soft)"></i>вміст</span>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Padding (наповнювач)</span>
+      <div class="demo-btns" id="bmPaddingRow"></div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Border (стінка коробки)</span>
+      <div class="demo-btns" id="bmBorderRow"></div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Margin (відстань від сусідів)</span>
+      <div class="demo-btns" id="bmMarginRow"></div>
+    </div>
+    <div class="code-box" id="bmCode"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 3</span>
+    <h2>Ставимо коробку рівно по центру</h2>
+    <p class="lead">Коли ширина коробки менша за ширину екрана, вона «прилипає» ліворуч. Щоб акуратно поставити її посередині, є чарівний код.</p>
+    <div class="card">
+      <div class="story-box">
+        <div class="emoji">🎯</div>
+        <p>Код <code>margin: 0 auto;</code> каже браузеру: «зверху й знизу відступів не треба, а зліва й справа — розподіли порівну сам». Це спрацює, тільки якщо в коробки вже задана ширина (<code>width</code>), інакше коробці нема куди «звужуватись».</p>
+      </div>
+    </div>
+    <div class="demo-stage" id="centerStage">
+      <div id="centerBox" style="width:55%; background:var(--bg-card); border:2px solid var(--line); border-radius:12px; padding:.8em; text-align:center; font-weight:800">📦 Моя коробка</div>
+    </div>
+    <div class="demo-btns">
+      <button class="pill-btn" id="centerToggle" style="background:var(--grape)">margin: 0 auto — вимкнено</button>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--coral) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">Блок 4</span>
+    <h2>🖼️ Ставимо фото в один рядок</h2>
+    <p class="lead">Коробки (<code>&lt;div&gt;</code>) за замовчуванням складаються одна під одною, як книжки стосом. Щоб поставити їх У РЯД, потрібна властивість <code>display: inline-block</code>.</p>
+    <div class="card">
+      <h3 class="block-h">photoBox { display: inline-block; }</h3>
+      <div class="photo-row stacked" id="photoRow">
+        <div class="demo-photo">📸 Фото 1</div>
+        <div class="demo-photo">📸 Фото 2</div>
+        <div class="demo-photo">📸 Фото 3</div>
+      </div>
+    </div>
+    <div class="demo-btns">
+      <button class="pill-btn" id="photoToggle" style="background:var(--mint); color:#06241f">Поставити фото в ряд →</button>
+    </div>
+    <p class="hint">Підказка: якщо три фото по 33% ширини не влазять у ряд — значить, забув(ла) залишити трохи місця під margin і border!</p>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Перевір себе</span>
+    <h2>З'єднай пару — Заняття 5</h2>
+    <p class="lead">Натисни на слово зліва, а потім на пояснення справа.</p>
+    <div class="match-wrap">
+      <div id="matchTags5"></div>
+      <div id="matchDefs5"></div>
+    </div>
+    <div class="score-line" id="matchScore5">Знайдено пар: 0 / 8</div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Фінальний квіз</span>
+    <h2>🏆 Квіз заняття 5</h2>
+    <div class="quiz-card" id="quizCard5"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Домашнє завдання</span>
+    <h2>🏠 Завдання додому</h2>
+    <div class="card">
+      <p style="color:var(--ink-soft)"><b>Junior.</b> Обгорни весь вміст &lt;body&gt; у &lt;div class="page"&gt;, зроби одну коробку &lt;div class="card"&gt; з рамкою (border), padding і margin.</p>
+      <p style="color:var(--ink-soft)"><b>Middle.</b> Усе з Junior + додай box-shadow до картки, зроби три фото в рядочок через inline-block.</p>
+      <p style="color:var(--ink-soft)"><b>Senior.</b> Усе з Middle + додай ще одну секцію-коробку зі своїми фактами, підбери кольори на <a href="https://coolors.co" target="_blank" rel="noopener">coolors.co</a>.</p>
+    </div>
+  </div></div>
+</section>
+
+</div><!-- /lesson5 -->
+
+<!-- =================================================================
+     LESSON 6
+================================================================== -->
+<div id="lesson6" hidden>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">План заняття 6 · 80 хв</span>
+    <h2>Що нас сьогодні чекає</h2>
+    <ul class="agenda">
+      <li><span class="time">10 хв</span> Пригадуємо заняття 5 (квіз)</li>
+      <li><span class="time">10 хв</span> Кнопка чи посилання — у чому різниця</li>
+      <li><span class="time">15 хв</span> Стилізуємо кнопку: колір, розмір, форма</li>
+      <li><span class="time">20 хв</span> Оживляємо кнопку: наведення і натискання</li>
+      <li><span class="time">15 хв</span> Два кольори — дві кнопки (два класи)</li>
+      <li><span class="time">10 хв</span> Гра «З'єднай пару» + квіз + домашнє завдання</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Пригадай заняття 5</span>
+    <h2>🧠 Швидкий квіз на пригадування</h2>
+    <div class="quiz-card" id="quizCardRecap6"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Блок 1</span>
+    <h2>🔘 Кнопка чи посилання?</h2>
+    <p class="lead">Обидва можна натиснути мишкою, але вони роблять різні речі.</p>
+    <div class="two-col">
+      <div class="card">
+        <div style="font-size:2rem">🚪</div>
+        <h3>&lt;a&gt; — двері</h3>
+        <p style="color:var(--ink-soft)">Переносить тебе на ІНШУ сторінку чи сайт. Ми вже з ним працювали — тепер просто розфарбуємо його так, щоб він виглядав як кнопка.</p>
+      </div>
+      <div class="card">
+        <div style="font-size:2rem">🔔</div>
+        <h3>&lt;button&gt; — дзвоник</h3>
+        <p style="color:var(--ink-soft)">Щось РОБИТЬ прямо тут, на тій самій сторінці: наприклад, показує повідомлення чи міняє картинку. Нікуди не веде.</p>
+      </div>
+    </div>
+    <div class="story-box">
+      <div class="emoji">🎮</div>
+      <p>Зовні вони можуть виглядати абсолютно однаково — обидва можна зробити кольоровою кнопкою з однаковим класом <code>.btn</code>. Різниця лише в тому, ЩО відбувається після натискання.</p>
+    </div>
+    <div class="gallery" id="gallery6"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Блок 2</span>
+    <h2>🧪 Оживляємо кнопку</h2>
+    <p class="lead">Проста кнопка нудна. Пограйся з кнопками-перемикачами нижче — наша жива кнопка одразу зміниться. Потім наведи на неї курсор і натисни, щоб побачити :hover і :active.</p>
+    <div class="btn-playground" id="btnPlayground">
+      <div class="btn-stage">
+        <button class="demo-btn" id="liveBtn">Натисни мене!</button>
+        <p class="btn-caption" id="liveBtnCaption">Звичайний стан кнопки</p>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">⏱️ Швидкість переходу (transition)</span>
+        <div class="demo-btns" id="transitionRow"></div>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">🔘 Форма кнопки (border-radius)</span>
+        <div class="demo-btns" id="shapeRow"></div>
+      </div>
+      <div class="ctrl-group">
+        <span class="ctrl-label">🌑 Тінь (box-shadow)</span>
+        <div class="demo-btns" id="shadowRow"></div>
+      </div>
+    </div>
+    <div class="card" style="margin-top:1.2rem">
+      <div class="story-box"><div class="emoji">🖱️</div><p><code>:hover</code> — стиль, який вмикається, поки курсор ПРОСТО НАВОДИТЬ на кнопку (навіть без натискання).</p></div>
+      <div class="story-box"><div class="emoji">👇</div><p><code>:active</code> — стиль, який вмикається, поки кнопку ТРИМАЮТЬ натиснутою.</p></div>
+      <div class="story-box"><div class="emoji">🌊</div><p><code>transition</code> — робить зміну кольору чи розміру ПЛАВНОЮ, а не миттєвою стрибком.</p></div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 3</span>
+    <h2>🎨 Два кольори — два класи</h2>
+    <p class="lead">Що робити, якщо на сторінці потрібні ДВІ кнопки різного кольору, але з однаковою формою й розміром? Не писати все заново, а дати другій кнопці ДРУГИЙ додатковий клас!</p>
+    <div class="card">
+      <div class="story-box">
+        <div class="emoji">🎽</div>
+        <p>Уяви клас <code>.btn</code> — це футболка однакового крою для всієї команди. А другий клас, наприклад <code>.btn-play</code>, — це нашивка іншого кольору зверху. Разом у HTML це пишеться так: <code>class="btn btn-play"</code> — через пробіл, обидва класи одразу.</p>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button class="demo-btn">Кнопка 1</button>
+      <button class="demo-btn play">Кнопка 2 (+ клас .btn-play)</button>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Перевір себе</span>
+    <h2>З'єднай пару — Заняття 6</h2>
+    <p class="lead">Натисни на властивість зліва, а потім на пояснення справа.</p>
+    <div class="match-wrap">
+      <div id="matchTags6"></div>
+      <div id="matchDefs6"></div>
+    </div>
+    <div class="score-line" id="matchScore6">Знайдено пар: 0 / 8</div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Фінальний квіз</span>
+    <h2>🏆 Квіз заняття 6</h2>
+    <div class="quiz-card" id="quizCard6"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Домашнє завдання</span>
+    <h2>🏠 Завдання додому</h2>
+    <div class="card">
+      <p style="color:var(--ink-soft)"><b>Junior.</b> Додай посилання-кнопку, стилізуй їй колір, padding і шрифт, прибери підкреслення (text-decoration: none).</p>
+      <p style="color:var(--ink-soft)"><b>Middle.</b> Усе з Junior + додай :hover, transition, border-radius і ще одну кнопку &lt;button&gt;.</p>
+      <p style="color:var(--ink-soft)"><b>Senior.</b> Усе з Middle + ефект натискання :active, дві кнопки різного кольору (другий клас) і стиль a:hover.</p>
+    </div>
+  </div></div>
+</section>
+
+</div><!-- /lesson6 -->
+
 <!-- ======================= FOOTER ======================= -->
 <section class="sec footer-band">
   <div class="wrap"><div class="inner">
-    <h2>Ти пройшов шлях від нуля до власного стилізованого сайту! 🎉</h2>
-    <p class="lead" style="color:#f1ecff">Інтернет, HTML-теги, списки й заголовки, зображення й посилання, а тепер ще й CSS — кольори, шрифти та селектори. Попереду — ще більше дизайну та анімацій!</p>
+    <h2>Ти пройшов шлях від нуля до власного живого сайту! 🎉</h2>
+    <p class="lead" style="color:#f1ecff">Інтернет, HTML-теги, списки й заголовки, зображення й посилання, CSS-кольори й селектори, блоки-коробки з відступами та тінями, а тепер ще й живі кнопки з наведенням і натисканням. Справжній веброзробник!</p>
     <div class="badge">🧑‍💻 Юний веброзробник</div>
   </div></div>
 </section>
@@ -906,19 +1242,19 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
   "use strict";
 
   // ---------------- Tabs / hash routing ----------------
-  var lessonEls = {1:document.getElementById("lesson1"),2:document.getElementById("lesson2"),3:document.getElementById("lesson3"),4:document.getElementById("lesson4")};
-  var tabBtns = {1:document.getElementById("tabBtn1"),2:document.getElementById("tabBtn2"),3:document.getElementById("tabBtn3"),4:document.getElementById("tabBtn4")};
+  var lessonEls = {1:document.getElementById("lesson1"),2:document.getElementById("lesson2"),3:document.getElementById("lesson3"),4:document.getElementById("lesson4"),5:document.getElementById("lesson5"),6:document.getElementById("lesson6")};
+  var tabBtns = {1:document.getElementById("tabBtn1"),2:document.getElementById("tabBtn2"),3:document.getElementById("tabBtn3"),4:document.getElementById("tabBtn4"),5:document.getElementById("tabBtn5"),6:document.getElementById("tabBtn6")};
   function showLesson(n){
-    [1,2,3,4].forEach(function(i){
+    [1,2,3,4,5,6].forEach(function(i){
       lessonEls[i].hidden = i !== n;
       tabBtns[i].classList.toggle("active", i === n);
     });
   }
-  [1,2,3,4].forEach(function(i){
+  [1,2,3,4,5,6].forEach(function(i){
     tabBtns[i].addEventListener("click", function(){ location.hash = "lesson"+i; showLesson(i); });
   });
   function routeFromHash(){
-    var m = /^#lesson([1-4])$/.exec(location.hash);
+    var m = /^#lesson([1-6])$/.exec(location.hash);
     showLesson(m ? parseInt(m[1],10) : 1);
   }
   window.addEventListener("hashchange", routeFromHash);
@@ -1546,6 +1882,207 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
     {q:"Яка властивість CSS вирівнює текст по центру?", opts:["text-align: center","color: center","font-size: center","align: middle"], correct:0},
     {q:"Скільки разів можна використати один і той самий id на сторінці?", opts:["Скільки завгодно","Лише один раз","Два рази","Жодного"], correct:1},
     {q:"Скільки елементів можна позначити одним і тим самим класом?", opts:["Тільки один","Скільки завгодно","Рівно два","Жодного"], correct:1}
+  ]);
+
+  // ================= LESSON 5 =================
+  buildQuiz("quizCardRecap5", [
+    {q:"🎨 Який код фарбує ФОН сторінки?", opts:["background-color","color","чарівна паличка"], correct:0},
+    {q:"🔵 Клас у CSS пишеться через крапку чи через решітку?", opts:["Через крапку . ", "Через решітку #"], correct:0},
+    {q:"🆔 Скільки елементів може мати ОДИН і той самий id?", opts:["Лише один","Скільки завгодно"], correct:0}
+  ]);
+
+  buildGallery("gallery5", [
+    {t:"&lt;div&gt;", e:"📦", title:"Порожня коробка", d:"Універсальний контейнер. Нічого не малює сама по собі, але в неї можна покласти будь-що й дати клас."},
+    {t:"width / height", e:"📏", title:"Ширина й висота", d:"Задають розмір коробки в пікселях (300px) або відсотках (50%) від батьківської коробки."},
+    {t:"padding", e:"🧻", title:"Наповнювач", d:"Відстань МІЖ вмістом і стінкою коробки, зсередини."},
+    {t:"margin", e:"🛍️", title:"Відступ зовні", d:"Відстань МІЖ коробкою і сусідніми елементами, ззовні."},
+    {t:"border", e:"🖼️", title:"Рамка", d:"Стінка коробки: товщина, стиль (суцільна/пунктирна) і колір."},
+    {t:"box-shadow", e:"🌑", title:"Тінь", d:"Додає коробці тінь: зсув убік, зсув вниз, розмиття і колір."},
+    {t:"margin: 0 auto", e:"🎯", title:"Центрування", d:"Ставить коробку рівно по центру, якщо в неї вже є ширина."},
+    {t:"display: inline-block", e:"↔️", title:"У рядочок", d:"Дозволяє кільком коробкам стати в один ряд замість стосу одна під одною."}
+  ]);
+
+  // box model sandbox
+  (function(){
+    var margin = document.getElementById("bmMargin");
+    var border = document.getElementById("bmBorder");
+    var padding = document.getElementById("bmPadding");
+    var code = document.getElementById("bmCode");
+    var st = {padding:16, padLabel:"середній", border:"3px solid var(--coral)", borderLabel:"3px суцільна", margin:16, marLabel:"середній"};
+
+    function makeDemoRow(containerId, options, onPick, initialIdx){
+      var row = document.getElementById(containerId);
+      options.forEach(function(opt, idx){
+        var b = document.createElement("button");
+        b.className = "pill-btn" + (idx === initialIdx ? " active" : "");
+        b.style.background = opt.bg || "var(--grape)";
+        if(opt.fg) b.style.color = opt.fg;
+        b.textContent = opt.label;
+        b.addEventListener("click", function(){
+          row.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+          onPick(opt);
+        });
+        row.appendChild(b);
+      });
+    }
+    function render(){
+      padding.style.padding = st.padding + "px";
+      border.style.border = st.border;
+      margin.style.padding = st.margin + "px";
+      code.textContent =
+        ".box {\n" +
+        "  padding: " + st.padding + "px;\n" +
+        "  border: " + st.border.replace("var(--coral)","#ff5d73") + ";\n" +
+        "  margin: " + st.margin + "px;\n" +
+        "}";
+    }
+    makeDemoRow("bmPaddingRow", [
+      {label:"0px", v:0},
+      {label:"16px", v:16, bg:"var(--sky)"},
+      {label:"36px", v:36, bg:"var(--mint)", fg:"#06241f"}
+    ], function(o){ st.padding = o.v; render(); }, 1);
+    makeDemoRow("bmBorderRow", [
+      {label:"немає", v:"none"},
+      {label:"3px суцільна", v:"3px solid var(--coral)", bg:"var(--coral)"},
+      {label:"8px пунктирна", v:"8px dashed var(--grape)", bg:"var(--grape)"}
+    ], function(o){ st.border = o.v; render(); }, 1);
+    makeDemoRow("bmMarginRow", [
+      {label:"0px", v:0},
+      {label:"16px", v:16, bg:"var(--sky)"},
+      {label:"40px", v:40, bg:"var(--mint)", fg:"#06241f"}
+    ], function(o){ st.margin = o.v; render(); }, 1);
+    render();
+  })();
+
+  // centering demo
+  (function(){
+    var box = document.getElementById("centerBox");
+    var btn = document.getElementById("centerToggle");
+    var on = false;
+    btn.addEventListener("click", function(){
+      on = !on;
+      box.style.margin = on ? "0 auto" : "0 0 0 0";
+      btn.classList.toggle("active", on);
+      btn.textContent = on ? "margin: 0 auto — увімкнено" : "margin: 0 auto — вимкнено";
+    });
+  })();
+
+  // inline-block photo row demo
+  (function(){
+    var row = document.getElementById("photoRow");
+    var btn = document.getElementById("photoToggle");
+    var inRow = false;
+    btn.addEventListener("click", function(){
+      inRow = !inRow;
+      row.classList.toggle("stacked", !inRow);
+      btn.classList.toggle("active", inRow);
+      btn.textContent = inRow ? "Поставити одна під одною (block) ↓" : "Поставити фото в ряд →";
+    });
+  })();
+
+  buildMatchGame("matchTags5","matchDefs5","matchScore5",[
+    {tag:"<div>", def:"Універсальна коробка-контейнер"},
+    {tag:"padding", def:"Відступ зсередини, між вмістом і рамкою"},
+    {tag:"margin", def:"Відступ ззовні, між коробкою і сусідами"},
+    {tag:"border", def:"Рамка-стінка коробки"},
+    {tag:"box-shadow", def:"Тінь під коробкою"},
+    {tag:"width", def:"Ширина коробки"},
+    {tag:"margin: 0 auto", def:"Центрує коробку по горизонталі"},
+    {tag:"display: inline-block", def:"Ставить коробки в один ряд"}
+  ]);
+
+  buildQuiz("quizCard5", [
+    {q:"📦 Який тег — порожня коробка для всього?", opts:["<div>","<banana>","<box>"], correct:0},
+    {q:"🧻 Padding — це м'який наповнювач. Він ВСЕРЕДИНІ чи ЗОВНІ коробки?", opts:["Всередині, біля подарунка","Зовні, між коробками"], correct:0},
+    {q:"🛍️ А margin — він ВСЕРЕДИНІ чи ЗОВНІ коробки?", opts:["Зовні, між коробками","Всередині, біля подарунка"], correct:0},
+    {q:"🖼️ Border — це що?", opts:["Стінка самої коробки","Подарунок всередині"], correct:0},
+    {q:"🎯 Яким кодом поставити коробку рівно по центру?", opts:["margin: 0 auto;","center: yes;"], correct:0},
+    {q:"🧑‍🤝‍🧑 Яким кодом поставити фото в один рядочок?", opts:["display: inline-block;","display: none;"], correct:0},
+    {q:"😅 Забув(ла) закрити </div> — що станеться?", opts:["Коробки можуть «розсипатись»","Нічого, усе ОК"], correct:0}
+  ]);
+
+  // ================= LESSON 6 =================
+  buildQuiz("quizCardRecap6", [
+    {q:"📦 Який тег — універсальна коробка?", opts:["<div>","<box>"], correct:0},
+    {q:"🧻 Padding — це відступ всередині чи зовні коробки?", opts:["Всередині","Зовні"], correct:0},
+    {q:"🎯 margin: 0 auto; ставить коробку по центру — так чи ні?", opts:["Так ✅","Ні ❌"], correct:0}
+  ]);
+
+  buildGallery("gallery6", [
+    {t:"&lt;button&gt;", e:"🔔", title:"Кнопка-дія", d:"Виконує дію на тій самій сторінці, нікуди не переходить."},
+    {t:"class=\"btn btn-play\"", e:"🎽", title:"Два класи разом", d:"Елемент може мати кілька класів одразу, через пробіл. Другий клас лише додає або змінює деякі стилі."},
+    {t:"text-decoration: none", e:"🚫", title:"Без підкреслення", d:"Прибирає стандартне підкреслення посилання."},
+    {t:"cursor: pointer", e:"👆", title:"Курсор-рука", d:"Показує руку замість стрілки, коли наводиш на клікабельний елемент."},
+    {t:":hover", e:"🖱️", title:"При наведенні", d:"Стиль, що вмикається, поки курсор просто знаходиться над елементом."},
+    {t:":active", e:"👇", title:"При натисканні", d:"Стиль, що вмикається, поки кнопку тримають натиснутою."},
+    {t:"transition", e:"🌊", title:"Плавність", d:"Робить зміну стилю плавною замість миттєвого стрибка."},
+    {t:"border-radius", e:"🔘", title:"Заокруглення", d:"Округлює кути коробки чи кнопки. Велике значення — повністю кругла/овальна форма."}
+  ]);
+
+  // live button demo
+  (function(){
+    var btn = document.getElementById("liveBtn");
+    var caption = document.getElementById("liveBtnCaption");
+    btn.addEventListener("mouseenter", function(){ caption.textContent = "🖱️ Спрацював стиль :hover — колір трохи змінився"; });
+    btn.addEventListener("mouseleave", function(){ caption.textContent = "Звичайний стан кнопки"; });
+    btn.addEventListener("mousedown", function(){ caption.textContent = "👇 Спрацював стиль :active — кнопка «вдавилась»"; });
+    btn.addEventListener("mouseup", function(){ caption.textContent = "🖱️ Спрацював стиль :hover — колір трохи змінився"; });
+    btn.addEventListener("touchstart", function(){ caption.textContent = "👇 Спрацював стиль :active — кнопка «вдавилась»"; });
+    btn.addEventListener("touchend", function(){ caption.textContent = "Звичайний стан кнопки"; });
+
+    function makeRow2(containerId, options, onPick, initialIdx){
+      var row = document.getElementById(containerId);
+      options.forEach(function(opt, idx){
+        var b = document.createElement("button");
+        b.className = "pill-btn" + (idx === initialIdx ? " active" : "");
+        b.style.background = opt.bg || "var(--grape)";
+        if(opt.fg) b.style.color = opt.fg;
+        b.textContent = opt.label;
+        b.addEventListener("click", function(){
+          row.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+          onPick(opt);
+        });
+        row.appendChild(b);
+      });
+    }
+    makeRow2("transitionRow", [
+      {label:"миттєво (0s)", v:"0s", bg:"var(--coral)"},
+      {label:"плавно (0.3s)", v:"0.3s", bg:"var(--sky)"},
+      {label:"дуже плавно (1s)", v:"1s", bg:"var(--mint)", fg:"#06241f"}
+    ], function(o){ btn.style.transitionDuration = o.v; }, 1);
+    makeRow2("shapeRow", [
+      {label:"гострі кути", v:"flat", bg:"var(--coral)"},
+      {label:"заокруглена", v:"", bg:"var(--sky)"},
+      {label:"повністю кругла", v:"pill", bg:"var(--mint)", fg:"#06241f"}
+    ], function(o){ btn.classList.remove("flat","pill"); if(o.v) btn.classList.add(o.v); }, 1);
+    makeRow2("shadowRow", [
+      {label:"без тіні", v:"no-shadow", bg:"var(--coral)"},
+      {label:"з тінню", v:"", bg:"var(--mint)", fg:"#06241f"}
+    ], function(o){ btn.classList.remove("no-shadow"); if(o.v) btn.classList.add(o.v); }, 1);
+  })();
+
+  buildMatchGame("matchTags6","matchDefs6","matchScore6",[
+    {tag:"<button>", def:"Виконує дію на тій самій сторінці"},
+    {tag:"text-decoration: none", def:"Прибирає підкреслення посилання"},
+    {tag:"cursor: pointer", def:"Показує курсор-руку при наведенні"},
+    {tag:":hover", def:"Стиль, поки курсор над елементом"},
+    {tag:":active", def:"Стиль, поки елемент натиснутий"},
+    {tag:"transition", def:"Робить зміну стилю плавною"},
+    {tag:"border-radius", def:"Округлює кути кнопки"},
+    {tag:"class=\"btn btn-play\"", def:"Два класи на одному елементі одразу"}
+  ]);
+
+  buildQuiz("quizCard6", [
+    {q:"🔔 <button> кудись веде чи просто щось РОБИТЬ тут?", opts:["Просто щось робить тут","Веде на інший сайт"], correct:0},
+    {q:"🚪 А <a> кудись веде чи просто щось робить тут?", opts:["Веде на іншу сторінку","Просто щось робить тут"], correct:0},
+    {q:"🙈 Який код прибирає підкреслення в посилання?", opts:["text-decoration: none;","color: none;"], correct:0},
+    {q:"👉 Який код показує курсор-руку?", opts:["cursor: pointer;","cursor: hand;"], correct:0},
+    {q:":hover спрацьовує, коли курсор просто НАВІВ, чи коли кнопку НАТИСНУЛИ?", opts:["Просто навів 🖱️","Натиснули 👇"], correct:0},
+    {q:":active спрацьовує, коли кнопку тримають НАТИСНУТОЮ, чи коли просто навели?", opts:["Тримають натиснутою 👇","Просто навели 🖱️"], correct:0},
+    {q:"🌊 transition робить зміну кольору плавною чи миттєвою?", opts:["Плавною","Миттєвою"], correct:0},
+    {q:"🎽 Як записати ДВА класи на одній кнопці?", opts:["class=\"btn btn-play\"","class=\"btn, btn-play\""], correct:0}
   ]);
 })();
 </script>
