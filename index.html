@@ -1,6 +1,7 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:viewport-fit-sides" content="cover">
 <title>HTML-конструктор</title>
+<meta name="claude:search" content="Інтерактивний навчальний сайт з веброзробки для дітей 9-10 років: заняття про HTML-теги, списки, зображення, посилання, CSS-стилі, блоки й кнопки, а тепер і CSS-анімації. Дитина читає пояснення з простими аналогіями (коробки, кнопки-дзвоники, мультик-флешбук), грає в міні-ігри «З'єднай пару», проходить квізи й експериментує в живих CSS-пісочницях із кнопками-перемикачами. Виглядає як яскрава книжка-підручник із вкладками-заняттями вгорі. Схоже на інтерактивний конспект уроку або навчальний тренажер.">
 <style>
 /* ------------------------------------------------------------------
    Layout: a two-lesson "storybook" — tab switcher up top swaps between
@@ -218,6 +219,55 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
 .btn-caption{margin-top:1rem; font-weight:800; min-height:1.4em; color:var(--ink-soft)}
 .btn-row{display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.4rem}
 
+/* ================= LESSON 9/10: real CSS animations ================= */
+@keyframes kfAppear{from{opacity:0}to{opacity:1}}
+@keyframes kfFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-15px)}}
+@keyframes kfPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+@keyframes kfBlink{0%,100%{opacity:1}50%{opacity:0}}
+@keyframes kfSpin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes kfFade{0%,28%{opacity:1}33%,95%{opacity:0}100%{opacity:1}}
+
+.anim-stage{background:var(--bg-card); border:1px solid var(--line); border-radius:20px; padding:2.2rem 1.4rem; margin-top:1rem; text-align:center}
+.anim-demo{display:inline-flex; align-items:center; justify-content:center; width:120px; height:120px; border-radius:20px; background:linear-gradient(135deg,var(--grape),var(--sky)); color:#fff; font-size:2.4rem; font-weight:800}
+.anim-demo.run-appear{animation:kfAppear 2s ease-in-out infinite alternate}
+.anim-demo.run-float{animation:kfFloat 2s ease-in-out infinite}
+.anim-demo.run-pulse{animation:kfPulse 1.2s ease-in-out infinite}
+.anim-demo.run-blink{animation:kfBlink 1.6s ease-in-out infinite}
+.anim-demo.run-spin{animation:kfSpin 2.2s linear infinite}
+.anim-caption{margin-top:1rem; font-weight:800; color:var(--ink-soft); min-height:1.3em}
+
+/* keyframes "flipbook" gallery */
+.kf-strip{display:flex; gap:.6rem; justify-content:center; flex-wrap:wrap; margin:1rem 0}
+.kf-frame{background:var(--bg); border:2px dashed var(--line); border-radius:12px; padding:.6rem 1rem; font-weight:800; font-size:.8rem; text-align:center}
+
+/* transition vs animation demo */
+.ta-row{display:flex; gap:1.4rem; flex-wrap:wrap; justify-content:center; margin-top:1rem}
+.ta-box{width:140px; height:90px; border-radius:16px; display:flex; align-items:center; justify-content:center; font-weight:800; color:#fff; text-align:center; font-size:.85rem; padding:.4rem}
+.ta-box.transition-box{background:var(--sky); transition:background .4s, transform .4s}
+.ta-box.transition-box:hover{background:var(--coral); transform:scale(1.08)}
+.ta-box.animation-box{background:var(--mint); animation:kfPulse 1.2s ease-in-out infinite}
+.ta-label{font-size:.78rem; font-weight:700; color:var(--ink-soft); margin-top:.5rem}
+
+/* lesson 10: grayscale photo + carousel */
+.gs-stage{background:var(--bg-card); border:1px solid var(--line); border-radius:20px; padding:1.6rem; margin-top:1rem; text-align:center}
+.gs-photo{width:160px; height:160px; border-radius:16px; margin:0 auto; display:flex; align-items:center; justify-content:center; font-size:3rem; background:linear-gradient(135deg,var(--sun),var(--coral)); filter:grayscale(1); transition:filter .5s}
+.gs-photo:hover{filter:grayscale(0)}
+.gs-photo.gs-off{filter:grayscale(0)}
+
+.carousel{position:relative; overflow:hidden; width:100%; max-width:340px; height:190px; border-radius:18px; margin:1rem auto 0; box-shadow:0 10px 24px rgba(0,0,0,.15)}
+.carousel .slide{position:absolute; inset:0; display:flex; align-items:center; justify-content:center; font-size:1.3rem; font-weight:800; color:#fff; opacity:0; animation:kfFade 9s infinite}
+.carousel .slide:nth-child(1){background:linear-gradient(135deg,var(--sky),var(--grape)); animation-delay:0s}
+.carousel .slide:nth-child(2){background:linear-gradient(135deg,var(--mint),var(--sky)); animation-delay:3s}
+.carousel .slide:nth-child(3){background:linear-gradient(135deg,var(--sun),var(--coral)); animation-delay:6s}
+.carousel.fast .slide{animation-duration:3s}
+.carousel.fast .slide:nth-child(2){animation-delay:1s}
+.carousel.fast .slide:nth-child(3){animation-delay:2s}
+
+.nest-demo{display:flex; gap:1.2rem; flex-wrap:wrap; justify-content:center; margin-top:1rem}
+.nest-box{border:2px solid var(--line); border-radius:14px; padding:1rem; text-align:center}
+.nest-box img, .nest-box .ph{width:70px; height:70px; border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.6rem; background:linear-gradient(135deg,var(--sky),var(--mint)); color:#fff; margin:0 auto .4rem}
+.nest-box.lit .ph{outline:3px solid var(--coral); outline-offset:3px}
+
 [hidden]{display:none!important}
 </style>
 
@@ -228,12 +278,13 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
 <section class="hero">
   <div class="wrap"><div class="inner">
     <h1>🧱 Будуємо сайт, як з LEGO!</h1>
-    <p class="lead">Шість занять для юних веброзробників 9–10 років (по 80 хвилин кожне). Від того, що таке Інтернет, до власних зображень, посилань, кольорового дизайну на CSS, блоків-коробок і живих кнопок.</p>
+    <p class="lead">Вісім занять для юних веброзробників 9–10 років (по 80 хвилин кожне). Від того, що таке Інтернет, до власних зображень, посилань, кольорового дизайну на CSS, блоків-коробок, живих кнопок і справжніх анімацій.</p>
     <div class="brick-row">
       <span class="brick">&lt;html&gt;</span><span class="brick">&lt;img&gt;</span>
       <span class="brick">&lt;a&gt;</span><span class="brick">&lt;h1&gt;</span>
       <span class="brick">&lt;ul&gt;</span><span class="brick">CSS</span>
       <span class="brick">&lt;div&gt;</span><span class="brick">button</span>
+      <span class="brick">@keyframes</span><span class="brick">✨</span>
     </div>
     <div class="tabbar">
       <button class="tab" id="tabBtn1">📘 Заняття 1<small>Інтернет, HTML, перша сторінка · 80 хв</small></button>
@@ -242,6 +293,8 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
       <button class="tab" id="tabBtn4">🎨 Заняття 4<small>CSS: кольори, шрифти, селектори · 80 хв</small></button>
       <button class="tab" id="tabBtn5">📦 Заняття 5<small>Блоки, коробки й макет · 80 хв</small></button>
       <button class="tab" id="tabBtn6">🔘 Заняття 6<small>Живі кнопки й посилання · 80 хв</small></button>
+      <button class="tab" id="tabBtn9">🎬 Заняття 9<small>CSS-анімації: оживляємо сторінку · 80 хв</small></button>
+      <button class="tab" id="tabBtn10">🎞️ Заняття 10<small>Кольорове фото й каруселька · 80 хв</small></button>
     </div>
   </div></div>
 </section>
@@ -1228,11 +1281,261 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
 
 </div><!-- /lesson6 -->
 
+<!-- =================================================================
+     LESSON 9
+================================================================== -->
+<div id="lesson9" hidden>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">План заняття 9 · 80 хв</span>
+    <h2>Що нас сьогодні чекає</h2>
+    <ul class="agenda">
+      <li><span class="time">10 хв</span> Пригадуємо заняття 6 (квіз)</li>
+      <li><span class="time">10 хв</span> Transition чи animation — у чому різниця</li>
+      <li><span class="time">15 хв</span> @keyframes — малюємо «кадри» руху</li>
+      <li><span class="time">25 хв</span> Пісочниця: оживляємо коробку (гра)</li>
+      <li><span class="time">10 хв</span> Типові помилки аніматора</li>
+      <li><span class="time">10 хв</span> Гра «З'єднай пару» + квіз + домашнє завдання</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Пригадай заняття 6</span>
+    <h2>🧠 Швидкий квіз на пригадування</h2>
+    <div class="quiz-card" id="quizCardRecap9"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Блок 1</span>
+    <h2>🎬 Сайт оживає! Що таке анімація?</h2>
+    <p class="lead">Мультфільм — це багато малюнків підряд, які швидко змінюють один одного. CSS-анімація працює так само: ти малюєш лише кілька «кадрів» (початок, середину, кінець), а браузер сам домальовує все, що між ними.</p>
+    <div class="story-box">
+      <div class="emoji">🎠</div>
+      <p>Ми вже знаємо <code>transition</code> — він схожий на ДВЕРІ: щось змінюється, тільки коли ти «штовхаєш» (наводиш курсор). А <code>animation</code> — це каруселька: вона крутиться сама, без доторку, і може повторюватись знову й знову.</p>
+    </div>
+    <h3 class="block-h">Спробуй сам: наведи курсор на першу коробку, подивись на другу</h3>
+    <div class="ta-row">
+      <div>
+        <div class="ta-box transition-box">Наведи на мене! (transition)</div>
+        <div class="ta-label">Змінюється, тільки коли наводиш курсор</div>
+      </div>
+      <div>
+        <div class="ta-box animation-box">Я й так рухаюсь (animation)</div>
+        <div class="ta-label">Рухається сама, без доторку</div>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Блок 2</span>
+    <h2>📖 @keyframes — книжка-флешбук</h2>
+    <p class="lead">Уяви альбом, де на кожній сторінці намальовано трішки інший малюнок. Швидко перегортаєш — і малюнок наче рухається! <code>@keyframes</code> — це і є такий альбом: ти описуєш, як щось виглядає на початку (0%), посередині (50%) і в кінці (100%).</p>
+    <div class="kf-strip">
+      <div class="kf-frame">0%<br>🙂</div>
+      <div class="kf-frame">50%<br>😃</div>
+      <div class="kf-frame">100%<br>🙂</div>
+    </div>
+    <div class="card">
+      <h3 class="block-h">Але сама книжка нічого не вмикає!</h3>
+      <p style="color:var(--ink-soft)">Щоб альбом «ожив», потрібна властивість <code>animation</code>. Вона каже: ЯКУ книжку-flipbook гортати, ЯК ШВИДКО (duration) і СКІЛЬКИ РАЗІВ (наприклад, <code>infinite</code> — без кінця).</p>
+    </div>
+    <div class="gallery" id="gallery9"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 3</span>
+    <h2>🧪 Пісочниця: оживи коробку!</h2>
+    <p class="lead">Обери ефект, швидкість і кількість повторів — коробка одразу оживе, а код CSS під нею покаже, як це написано.</p>
+    <div class="anim-stage">
+      <div class="anim-demo" id="animDemo">📦</div>
+      <p class="anim-caption" id="animCaption">Обери ефект нижче 👇</p>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Ефект (@keyframes)</span>
+      <div class="demo-btns" id="animEffectRow"></div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Швидкість (duration)</span>
+      <div class="demo-btns" id="animSpeedRow"></div>
+    </div>
+    <div class="ctrl-group">
+      <span class="ctrl-label">Скільки разів (iteration-count)</span>
+      <div class="demo-btns" id="animCountRow"></div>
+    </div>
+    <div class="code-box" id="animCode"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--coral) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">Блок 4</span>
+    <h2>🙈 Типові помилки аніматора</h2>
+    <p class="lead">Навіть дорослі програмісти часто помиляються в анімаціях. Пограймо: з'єднай помилку з тим, що через неї трапляється!</p>
+    <div class="match-wrap">
+      <div id="matchTags9"></div>
+      <div id="matchDefs9"></div>
+    </div>
+    <div class="score-line" id="matchScore9">Знайдено пар: 0 / 8</div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Фінальний квіз</span>
+    <h2>🏆 Квіз заняття 9</h2>
+    <div class="quiz-card" id="quizCard9"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Домашнє завдання</span>
+    <h2>🏠 Завдання додому</h2>
+    <div class="card">
+      <p style="color:var(--ink-soft)"><b>Junior.</b> Додай одній картці свого сайту ефект появи (<code>opacity</code> з 0 до 1) через @keyframes і animation.</p>
+      <p style="color:var(--ink-soft)"><b>Middle.</b> Усе з Junior + зроби картинку, що плавно «плаває» вгору-вниз (translateY), і кнопку, що пульсує (scale).</p>
+      <p style="color:var(--ink-soft)"><b>Senior.</b> Усе з Middle + ефект миготіння (opacity 1↔0) для однієї кнопки, і придумай свою власну анімацію для заголовка.</p>
+    </div>
+  </div></div>
+</section>
+
+</div><!-- /lesson9 -->
+
+<!-- =================================================================
+     LESSON 10
+================================================================== -->
+<div id="lesson10" hidden>
+
+<section class="sec">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">План заняття 10 · 80 хв</span>
+    <h2>Що нас сьогодні чекає</h2>
+    <ul class="agenda">
+      <li><span class="time">10 хв</span> Пригадуємо заняття 9 (квіз)</li>
+      <li><span class="time">15 хв</span> Чорно-біле фото оживає кольором (filter + hover)</li>
+      <li><span class="time">10 хв</span> Селектор «усередині коробки» (вкладені селектори)</li>
+      <li><span class="time">25 хв</span> Будуємо карусельку фото</li>
+      <li><span class="time">10 хв</span> Типові помилки</li>
+      <li><span class="time">10 хв</span> Гра «З'єднай пару» + квіз + домашнє завдання</li>
+    </ul>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--grape) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow grape-eye">Пригадай заняття 9</span>
+    <h2>🧠 Швидкий квіз на пригадування</h2>
+    <div class="quiz-card" id="quizCardRecap10"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Блок 1</span>
+    <h2>🎨 Чарівне фото: чорно-біле, поки не наведеш</h2>
+    <p class="lead">Властивість <code>filter: grayscale(1);</code> перетворює фото на чорно-біле, як стара-стара світлина. А якщо додати стиль для <code>:hover</code> без grayscale — фото «оживає» кольором, щойно наведеш курсор!</p>
+    <div class="gs-stage">
+      <div class="gs-photo" id="gsPhoto">🦄</div>
+      <p class="anim-caption">Наведи курсор на фото 👆</p>
+    </div>
+    <div class="story-box">
+      <div class="emoji">🌊</div>
+      <p>Якщо додати ще й <code>transition: filter 0.5s;</code> — колір з'являтиметься ПЛАВНО, а не миттєвим стрибком. Без transition фото просто «клацне» кольором.</p>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Блок 2</span>
+    <h2>🏠 Селектор «усередині коробки»</h2>
+    <p class="lead">Що, якщо потрібно розфарбувати фото ТІЛЬКИ в одній коробці, а не всі фото на сторінці? Напиши два слова через ПРОБІЛ: <code>.gallery img</code> — це означає «тег img, але тільки всередині коробки з класом .gallery».</p>
+    <div class="story-box">
+      <div class="emoji">🏡</div>
+      <p>Це як сказати «лампа у вітальні» замість просто «лампа» — ти звужуєш пошук до конкретної кімнати (коробки), а не всього будинку (сторінки).</p>
+    </div>
+    <div class="nest-demo">
+      <div class="nest-box lit">
+        <div class="ph">🖼️</div>
+        <small>.gallery img<br>(підсвічено)</small>
+      </div>
+      <div class="nest-box">
+        <div class="ph">🖼️</div>
+        <small>звичайне фото<br>(поза .gallery)</small>
+      </div>
+    </div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--mint) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow mint-eye">Блок 3</span>
+    <h2>🎠 Будуємо карусельку фото</h2>
+    <p class="lead">Каруселька — це три (чи більше) фото, складені одне на одне, як колода карт, і кожне по черзі ненадовго «виринає» зверху. Ось як вона будується:</p>
+    <div class="card">
+      <div class="story-box"><div class="emoji">🖼️</div><p><b>Рамка-віконце</b>: <code>position: relative; overflow: hidden;</code> — усе, що виходить за межі рамки, ховається.</p></div>
+      <div class="story-box"><div class="emoji">🃏</div><p><b>Колода карт</b>: кожному фото даємо <code>position: absolute;</code> — тепер усі лежать РІВНО одне на одному.</p></div>
+      <div class="story-box"><div class="emoji">⏱️</div><p><b>Естафета</b>: кожне фото отримує СВІЙ <code>animation-delay</code> — тому вони виринають по черзі, а не всі разом.</p></div>
+    </div>
+    <h3 class="block-h">Ось справжня жива каруселька — дивись, вона крутиться сама!</h3>
+    <div class="carousel" id="liveCarousel">
+      <div class="slide">🚀 Слайд 1</div>
+      <div class="slide">🌈 Слайд 2</div>
+      <div class="slide">⭐ Слайд 3</div>
+    </div>
+    <div class="demo-btns" id="carouselSpeedRow" style="justify-content:center; margin-top:1rem"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--coral) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow coral-eye">Блок 4</span>
+    <h2>🙈 Типові помилки</h2>
+    <p class="lead">З'єднай помилку з тим, що через неї трапляється на сторінці.</p>
+    <div class="match-wrap">
+      <div id="matchTags10"></div>
+      <div id="matchDefs10"></div>
+    </div>
+    <div class="score-line" id="matchScore10">Знайдено пар: 0 / 8</div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sky) 10%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sky-eye">Фінальний квіз</span>
+    <h2>🏆 Квіз заняття 10</h2>
+    <div class="quiz-card" id="quizCard10"></div>
+  </div></div>
+</section>
+
+<section class="sec" style="background:color-mix(in srgb, var(--sun) 8%, var(--bg))">
+  <div class="wrap"><div class="inner">
+    <span class="eyebrow sun-eye">Домашнє завдання</span>
+    <h2>🏠 Завдання додому</h2>
+    <div class="card">
+      <p style="color:var(--ink-soft)"><b>Junior.</b> Зроби одне фото на сайті чорно-білим і додай :hover, щоб воно ставало кольоровим.</p>
+      <p style="color:var(--ink-soft)"><b>Middle.</b> Усе з Junior + зроби карусельку з трьох фото (чи карток) зі своєї теми, кожне з власним animation-delay.</p>
+      <p style="color:var(--ink-soft)"><b>Senior.</b> Усе з Middle + додай четверте фото в карусельку і підписи під кожним слайдом.</p>
+    </div>
+  </div></div>
+</section>
+
+</div><!-- /lesson10 -->
+
 <!-- ======================= FOOTER ======================= -->
 <section class="sec footer-band">
   <div class="wrap"><div class="inner">
     <h2>Ти пройшов шлях від нуля до власного живого сайту! 🎉</h2>
-    <p class="lead" style="color:#f1ecff">Інтернет, HTML-теги, списки й заголовки, зображення й посилання, CSS-кольори й селектори, блоки-коробки з відступами та тінями, а тепер ще й живі кнопки з наведенням і натисканням. Справжній веброзробник!</p>
+    <p class="lead" style="color:#f1ecff">Інтернет, HTML-теги, списки й заголовки, зображення й посилання, CSS-кольори й селектори, блоки-коробки з відступами та тінями, живі кнопки, а тепер ще й справжні CSS-анімації та каруселька фото. Справжній веброзробник!</p>
     <div class="badge">🧑‍💻 Юний веброзробник</div>
   </div></div>
 </section>
@@ -1242,20 +1545,26 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
   "use strict";
 
   // ---------------- Tabs / hash routing ----------------
-  var lessonEls = {1:document.getElementById("lesson1"),2:document.getElementById("lesson2"),3:document.getElementById("lesson3"),4:document.getElementById("lesson4"),5:document.getElementById("lesson5"),6:document.getElementById("lesson6")};
-  var tabBtns = {1:document.getElementById("tabBtn1"),2:document.getElementById("tabBtn2"),3:document.getElementById("tabBtn3"),4:document.getElementById("tabBtn4"),5:document.getElementById("tabBtn5"),6:document.getElementById("tabBtn6")};
+  var LESSON_IDS = [1,2,3,4,5,6,9,10];
+  var lessonEls = {}, tabBtns = {};
+  LESSON_IDS.forEach(function(i){
+    lessonEls[i] = document.getElementById("lesson"+i);
+    tabBtns[i] = document.getElementById("tabBtn"+i);
+  });
   function showLesson(n){
-    [1,2,3,4,5,6].forEach(function(i){
+    LESSON_IDS.forEach(function(i){
       lessonEls[i].hidden = i !== n;
       tabBtns[i].classList.toggle("active", i === n);
     });
   }
-  [1,2,3,4,5,6].forEach(function(i){
+  LESSON_IDS.forEach(function(i){
     tabBtns[i].addEventListener("click", function(){ location.hash = "lesson"+i; showLesson(i); });
   });
   function routeFromHash(){
-    var m = /^#lesson([1-6])$/.exec(location.hash);
-    showLesson(m ? parseInt(m[1],10) : 1);
+    var m = /^#lesson(10|[1-9])$/.exec(location.hash);
+    var n = m ? parseInt(m[1],10) : 1;
+    if(LESSON_IDS.indexOf(n) === -1) n = 1;
+    showLesson(n);
   }
   window.addEventListener("hashchange", routeFromHash);
   routeFromHash();
@@ -2083,6 +2392,161 @@ h3.block-h{font-size:1.15rem; margin-top:1.6rem; margin-bottom:.2rem}
     {q:":active спрацьовує, коли кнопку тримають НАТИСНУТОЮ, чи коли просто навели?", opts:["Тримають натиснутою 👇","Просто навели 🖱️"], correct:0},
     {q:"🌊 transition робить зміну кольору плавною чи миттєвою?", opts:["Плавною","Миттєвою"], correct:0},
     {q:"🎽 Як записати ДВА класи на одній кнопці?", opts:["class=\"btn btn-play\"","class=\"btn, btn-play\""], correct:0}
+  ]);
+
+  // ================= LESSON 9 =================
+  buildQuiz("quizCardRecap9", [
+    {q:"🔔 <button> лишається тут чи кудись веде?", opts:["Лишається тут","Веде на інший сайт"], correct:0},
+    {q:"🧻 padding — всередині чи зовні коробки?", opts:["Всередині","Зовні"], correct:0},
+    {q:"🖱️ :hover спрацьовує, коли курсор просто навів, чи коли натиснули?", opts:["Просто навів","Натиснули"], correct:0}
+  ]);
+
+  buildGallery("gallery9", [
+    {t:"@keyframes", e:"📖", title:"Книжка-флешбук", d:"Описує, як щось виглядає на початку, посередині і в кінці руху."},
+    {t:"animation", e:"▶️", title:"Кнопка «старт»", d:"Вмикає @keyframes: яку, як швидко і скільки разів."},
+    {t:"transform", e:"🤹", title:"Рух без зсуву макету", d:"Пересуває, крутить чи масштабує елемент, не зсуваючи сусідів."},
+    {t:"translateY", e:"🛗", title:"Ліфт вгору-вниз", d:"Пересуває елемент по вертикалі, як ліфт."},
+    {t:"scale", e:"🎈", title:"Надування кульки", d:"Збільшує чи зменшує розмір елемента."},
+    {t:"rotate", e:"🌀", title:"Вертушка", d:"Обертає елемент на вказаний кут."},
+    {t:"opacity", e:"👻", title:"Прозорість", d:"0 — елемент невидимий (але місце лишає), 1 — видимий повністю."},
+    {t:"infinite", e:"♾️", title:"Без кінця", d:"Анімація повторюється знову і знову, нескінченно."}
+  ]);
+
+  (function(){
+    var demo = document.getElementById("animDemo");
+    var caption = document.getElementById("animCaption");
+    var code = document.getElementById("animCode");
+    var st = {effect:"pulse", emoji:"📦", duration:"1.2s", count:"infinite"};
+    var effectNames = {appear:"kfAppear", float:"kfFloat", pulse:"kfPulse", blink:"kfBlink", spin:"kfSpin"};
+    var effectEmoji = {appear:"🙈", float:"🎈", pulse:"📦", blink:"💡", spin:"🌀"};
+    var effectCaption = {
+      appear: "Коробка з'являється і зникає (opacity)",
+      float: "Коробка плаває вгору-вниз (translateY)",
+      pulse: "Коробка пульсує, наче дихає (scale)",
+      blink: "Коробка блимає, як лампочка (opacity)",
+      spin: "Коробка крутиться, як вертушка (rotate)"
+    };
+
+    function makeRow(containerId, options, onPick, initialIdx){
+      var row = document.getElementById(containerId);
+      options.forEach(function(opt, idx){
+        var b = document.createElement("button");
+        b.className = "pill-btn" + (idx === initialIdx ? " active" : "");
+        b.style.background = opt.bg || "var(--grape)";
+        if(opt.fg) b.style.color = opt.fg;
+        b.textContent = opt.label;
+        b.addEventListener("click", function(){
+          row.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
+          b.classList.add("active");
+          onPick(opt);
+        });
+        row.appendChild(b);
+      });
+    }
+
+    function render(){
+      demo.className = "anim-demo run-" + st.effect;
+      demo.style.animationDuration = st.duration;
+      demo.style.animationIterationCount = st.count;
+      demo.textContent = effectEmoji[st.effect];
+      caption.textContent = effectCaption[st.effect];
+      code.textContent =
+        "@keyframes " + effectNames[st.effect] + " { ... }\n\n" +
+        ".box {\n" +
+        "  animation: " + effectNames[st.effect] + " " + st.duration + " " + st.count + ";\n" +
+        "}";
+    }
+
+    makeRow("animEffectRow", [
+      {label:"🙈 появи", v:"appear", bg:"var(--coral)"},
+      {label:"🎈 плавання", v:"float", bg:"var(--sky)"},
+      {label:"📦 пульс", v:"pulse", bg:"var(--grape)"},
+      {label:"💡 блимання", v:"blink", bg:"var(--sun)", fg:"#4a2e00"},
+      {label:"🌀 обертання", v:"spin", bg:"var(--mint)", fg:"#06241f"}
+    ], function(o){ st.effect = o.v; render(); }, 2);
+
+    makeRow("animSpeedRow", [
+      {label:"швидко (0.6s)", v:"0.6s", bg:"var(--coral)"},
+      {label:"середньо (1.2s)", v:"1.2s", bg:"var(--sky)"},
+      {label:"повільно (3s)", v:"3s", bg:"var(--mint)", fg:"#06241f"}
+    ], function(o){ st.duration = o.v; render(); }, 1);
+
+    makeRow("animCountRow", [
+      {label:"1 раз", v:"1", bg:"var(--coral)"},
+      {label:"3 рази", v:"3", bg:"var(--sky)"},
+      {label:"без кінця (infinite)", v:"infinite", bg:"var(--mint)", fg:"#06241f"}
+    ], function(o){ st.count = o.v; render(); }, 2);
+
+    render();
+  })();
+
+  buildMatchGame("matchTags9","matchDefs9","matchScore9",[
+    {tag:"Імена в animation і @keyframes не збігаються", def:"Анімація просто не працює"},
+    {tag:"Забув(ла) вказати тривалість (duration)", def:"Анімацію не видно"},
+    {tag:"Забув(ла) крапку з комою в кадрі", def:"Цей кадр ігнорується"},
+    {tag:"Немає кадру 100% (чи to)", def:"Анімація обривається різко"},
+    {tag:"Увімкнув(ла) забагато ефектів одразу", def:"Сторінка відволікає і втомлює"},
+    {tag:"transform без значення", def:"Нічого не рухається"},
+    {tag:"Забув(ла) infinite", def:"Анімація зіграє лише один раз"},
+    {tag:"Переплутав(ла) opacity 0 з display: none", def:"Елемент зникає, але місце лишається"}
+  ]);
+
+  buildQuiz("quizCard9", [
+    {q:"📖 Яке правило описує кадри руху?", opts:["@keyframes","animation","transform"], correct:0},
+    {q:"▶️ Яка властивість ВМИКАЄ анімацію?", opts:["animation","@keyframes","opacity"], correct:0},
+    {q:"♾️ Що робить infinite?", opts:["Повторює без кінця","Зупиняє одразу","Прибирає колір"], correct:0},
+    {q:"🎈 Що робить scale(1.1)?", opts:["Збільшує елемент","Робить прозорим","Пересуває вбік"], correct:0},
+    {q:"🛗 Що робить translateY?", opts:["Рухає по вертикалі","Крутить елемент","Змінює колір"], correct:0},
+    {q:"👻 opacity: 0 — елемент зникає, а МІСЦЕ лишається чи теж зникає?", opts:["Місце лишається","Теж зникає"], correct:0},
+    {q:"Назви в animation і @keyframes МАЮТЬ співпадати, чи можуть бути різними?", opts:["Мають співпадати","Можуть бути різними"], correct:0}
+  ]);
+
+  // ================= LESSON 10 =================
+  buildQuiz("quizCardRecap10", [
+    {q:"📖 Яке правило описує кадри руху?", opts:["@keyframes","animation"], correct:0},
+    {q:"▶️ Яка властивість вмикає анімацію?", opts:["animation","opacity"], correct:0},
+    {q:"♾️ infinite повторює без кінця чи лише раз?", opts:["Без кінця","Лише раз"], correct:0}
+  ]);
+
+  (function(){
+    var row = document.getElementById("carouselSpeedRow");
+    var carousel = document.getElementById("liveCarousel");
+    var opts = [
+      {label:"звичайна швидкість", v:false, bg:"var(--sky)"},
+      {label:"швидка каруселька ⚡", v:true, bg:"var(--coral)"}
+    ];
+    opts.forEach(function(opt, idx){
+      var b = document.createElement("button");
+      b.className = "pill-btn" + (idx === 0 ? " active" : "");
+      b.style.background = opt.bg;
+      b.textContent = opt.label;
+      b.addEventListener("click", function(){
+        row.querySelectorAll("button").forEach(function(x){ x.classList.remove("active"); });
+        b.classList.add("active");
+        carousel.classList.toggle("fast", opt.v);
+      });
+      row.appendChild(b);
+    });
+  })();
+
+  buildMatchGame("matchTags10","matchDefs10","matchScore10",[
+    {tag:"Забули position: relative на батьківській коробці", def:"Слайди «вилазять» за межі рамки"},
+    {tag:"Забули overflow: hidden", def:"Видно всі слайди одразу, а не по одному"},
+    {tag:"Однаковий animation-delay у всіх слайдів", def:"Усі слайди з'являються РАЗОМ, а не по черзі"},
+    {tag:"Імена animation і @keyframes не збігаються", def:"Каруселька просто не крутиться"},
+    {tag:"Пропустили пробіл у .gallery img", def:"Селектор працює не так, як задумано"},
+    {tag:"transition тільки на :hover, а не на самому елементі", def:"Колір зникає миттєво, різким стрибком"},
+    {tag:"Забули position: absolute на слайдах", def:"Слайди стоять один під одним, а не один на одному"},
+    {tag:"Забули filter: grayscale(1) на самому фото", def:"Фото одразу кольорове, ефекту «оживання» немає"}
+  ]);
+
+  buildQuiz("quizCard10", [
+    {q:"🎨 Яка властивість робить фото чорно-білим?", opts:["filter: grayscale(1);","color: gray;"], correct:0},
+    {q:"🏠 Що означає запис .gallery img?", opts:["img тільки всередині .gallery","Будь-який img на сторінці"], correct:0},
+    {q:"🖼️ Яка властивість ховає все, що виходить за межі рамки каруселі?", opts:["overflow: hidden;","display: none;"], correct:0},
+    {q:"🃏 Яка властивість кладе слайди один на одного?", opts:["position: absolute;","position: static;"], correct:0},
+    {q:"⏱️ Для чого потрібен animation-delay на кожному слайді?", opts:["Щоб з'являлись по черзі","Щоб зникли назавжди"], correct:0},
+    {q:"🌊 Що робить transition: filter 0.5s; на фото?", opts:["Колір з'являється плавно","Фото зникає"], correct:0}
   ]);
 })();
 </script>
